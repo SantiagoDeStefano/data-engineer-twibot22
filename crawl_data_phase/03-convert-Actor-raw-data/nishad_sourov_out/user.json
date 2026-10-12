@@ -1,0 +1,30 @@
+[
+  {
+    "id": "u1970724543871479808",
+    "name": "Nishad",
+    "username": "nishad_sourov",
+    "created_at": "2025-09-24 05:39:04+00:00",
+    "description": "No legacy to inherit. I’m building my own.",
+    "location": "",
+    "profile_image_url": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+    "url": null,
+    "protected": false,
+    "verified": true,
+    "pinned_tweet_id": "t2082877368423887314",
+    "withheld": null,
+    "public_metrics": {
+      "followers_count": 4508,
+      "following_count": 4320,
+      "tweet_count": 8122,
+      "listed_count": null
+    },
+    "entities": {
+      "url": {
+        "urls": []
+      },
+      "description": {
+        "urls": []
+      }
+    }
+  }
+]

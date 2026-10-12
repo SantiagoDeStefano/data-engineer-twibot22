@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "t2105809986861380086",
+    "author_id": 1970230049837027328,
+    "conversation_id": 2105809986861380086,
+    "created_at": "2026-10-01 23:59:59+00:00",
+    "text": "mds Joey lynch você merece tudo de melhor no mundo aí vou chorar",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809981866225685",
+    "author_id": 745136739614785537,
+    "conversation_id": 2105809981866225685,
+    "created_at": "2026-10-01 23:59:58+00:00",
+    "text": "みなさん、おはようございます〜！！☀️✨\n\n今日はサッカーの試合で、いつもよりちょっと真剣なユウトくんを描いてみたかったんですが……\nちゃんとそんな雰囲気になってるかは自信ないです😂⚽\nでも、とりあえず載せてみます〜！！😆✨\n\n#AIart️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️ \n#AIイラストㅤㅤ",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 7,
+      "reply_count": 5,
+      "like_count": 141,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [
+        {
+          "indices": [
+            114,
+            171
+          ],
+          "text": "AIart️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️️"
+        },
+        {
+          "indices": [
+            173,
+            182
+          ],
+          "text": "AIイラストㅤㅤ"
+        }
+      ],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809981622894943",
+    "author_id": 1833498491827699712,
+    "conversation_id": 2105797759668514846,
+    "created_at": "2026-10-01 23:59:58+00:00",
+    "text": "@Sera_Shiranami @tokotoko_aiil おはよ〜っ☀️🩵\n10月に入って、秋らしい空気になってきましたね🍁✨\n木漏れ日と落ち葉の景色、歩くだけで気分が上がりそうです☺️💕\n金曜日、あと少しですね☕✨",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": 2020141028112756738,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 2,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "Sera_Shiranami",
+          "name": "白波セラ",
+          "id": 2020141028112756738,
+          "id_str": "2020141028112756738",
+          "indices": [
+            0,
+            15
+          ]
+        },
+        {
+          "screen_name": "tokotoko_aiil",
+          "name": "とことこ@AIイラスト",
+          "id": 1991980095079366657,
+          "id_str": "1991980095079366657",
+          "indices": [
+            16,
+            30
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809978002936164",
+    "author_id": 376433878,
+    "conversation_id": 2105809978002936164,
+    "created_at": "2026-10-01 23:59:57+00:00",
+    "text": "My gut says that a Great Sort is happening. It's multifactorial and not the end of the world, but it's ongoing and it's real. COVID-era schooling and the Rise of AI are both major factors",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 2,
+      "like_count": 16,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809971451453730",
+    "author_id": 40244418,
+    "conversation_id": 2105809971451453730,
+    "created_at": "2026-10-01 23:59:55+00:00",
+    "text": "the amount of people scraping https://t.co/aDbhdle3xb this week is through the roof. this is not going to be viable for ANY solo person/group to build unless it has funding (for AI search indexing)\n\ncc @buildcanada https://t.co/CduWXndq9O",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 1,
+      "reply_count": 5,
+      "like_count": 33,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "buildcanada",
+          "name": "Build Canada",
+          "id": 1882152594484682752,
+          "id_str": "1882152594484682752",
+          "indices": [
+            202,
+            214
+          ]
+        }
+      ],
+      "urls": [
+        {
+          "display_url": "canada.ca",
+          "expanded_url": "https://canada.ca",
+          "indices": [
+            30,
+            53
+          ],
+          "url": "https://t.co/aDbhdle3xb"
+        }
+      ],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809971312992563",
+    "author_id": 1959240297579270144,
+    "conversation_id": 2105784245432066135,
+    "created_at": "2026-10-01 23:59:55+00:00",
+    "text": "@megbasham Didn't TGC come out against using AI writing in their articles? What, exactly, are you maintaining they would have gotten out of this meeting? They seem less AI friendly than you are.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 402862978,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 3,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "megbasham",
+          "name": "Megan Basham",
+          "id": 402862978,
+          "id_str": "402862978",
+          "indices": [
+            0,
+            10
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809969299824946",
+    "author_id": 1844085422961332224,
+    "conversation_id": 2105809969299824946,
+    "created_at": "2026-10-01 23:59:55+00:00",
+    "text": "armaram um circo pra fortalecer o Flávio Bolsonaro de tudo que é jeito, aí o covarde peida mais uma vez e a plim plim se desespera KKKKKKKKJJA",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 2,
+      "reply_count": 0,
+      "like_count": 15,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809969136251130",
+    "author_id": 77556957,
+    "conversation_id": 2105809969136251130,
+    "created_at": "2026-10-01 23:59:55+00:00",
+    "text": "O Brasil é um verdadeiro puteiro em todas as esferas, quem deveria manter o ordem é quem mais faz lambanças, nosso judiciário! na eleição passada a última palavra era do TSE e aí de quem ousasse falar um A, hj vemos essa zona aí,ministros do PT interferido nas eleições na caruda.",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 4,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809964526915788",
+    "author_id": 1582569441996333056,
+    "conversation_id": 2105809964526915788,
+    "created_at": "2026-10-01 23:59:54+00:00",
+    "text": "【イーフト？】AIにシャドウハント再現してもらった  #ai生成 #イーフト #efootball #ウイイレ #AICreate\nhttps://t.co/jPGz5kIhCA",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [
+        {
+          "indices": [
+            27,
+            32
+          ],
+          "text": "ai生成"
+        },
+        {
+          "indices": [
+            33,
+            38
+          ],
+          "text": "イーフト"
+        },
+        {
+          "indices": [
+            39,
+            49
+          ],
+          "text": "efootball"
+        },
+        {
+          "indices": [
+            50,
+            55
+          ],
+          "text": "ウイイレ"
+        },
+        {
+          "indices": [
+            56,
+            65
+          ],
+          "text": "AICreate"
+        }
+      ],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [
+        {
+          "display_url": "youtube.com/shorts/lU8-wew…",
+          "expanded_url": "https://youtube.com/shorts/lU8-wewobKs?feature=share",
+          "indices": [
+            66,
+            89
+          ],
+          "url": "https://t.co/jPGz5kIhCA"
+        }
+      ],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809962857615509",
+    "author_id": 199948058,
+    "conversation_id": 2105776015855546447,
+    "created_at": "2026-10-01 23:59:53+00:00",
+    "text": "@DavidJHarrisJr Musk needs to be making sure DOGE gets work done, SpaceX succeeds, and to keep China on its heels with AI tech and Tesla’s solar and battery advances. This doesn’t sound like a good use of his time.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 3530404094,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "DavidJHarrisJr",
+          "name": "David J Harris Jr",
+          "id": 3530404094,
+          "id_str": "3530404094",
+          "indices": [
+            0,
+            15
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809960903000194",
+    "author_id": 1685751732679122944,
+    "conversation_id": 2105802577648537856,
+    "created_at": "2026-10-01 23:59:53+00:00",
+    "text": "@tialuuzs2 ela eu acho q tem pq tem vbucks, aí considera um \"brinde\"",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": 1785215188066516992,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 4,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "tialuuzs2",
+          "name": "༗⊱𝐿𝑢𝑛𝑎ˡᵒᵛᵉʸᵒᵘ. ݁˖🌻",
+          "id": 1785215188066516992,
+          "id_str": "1785215188066516992",
+          "indices": [
+            0,
+            10
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809959422247111",
+    "author_id": 1253869271777783808,
+    "conversation_id": 2105805632112591085,
+    "created_at": "2026-10-01 23:59:53+00:00",
+    "text": "@OGatoBH Gato live do Flávio confirmada para 21:30... informações do phvox. Compartilha ai",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": 1340400193854988292,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "OGatoBH",
+          "name": "O Gato 😼",
+          "id": 1340400193854988292,
+          "id_str": "1340400193854988292",
+          "indices": [
+            0,
+            8
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809957891313859",
+    "author_id": 1575154392994570240,
+    "conversation_id": 2105809957891313859,
+    "created_at": "2026-10-01 23:59:52+00:00",
+    "text": "Pessoal, o querido @borderlineboy compartilhou uma playlist com vários filmes legais de terror da década de 80. Tem muito slasher, muita coisa que vc não acha fácil por aí. Recomendo muito! Ah e aproveitem e sigam o divo ❤️",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 3,
+      "reply_count": 1,
+      "like_count": 6,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "borderlineboy",
+          "name": "🤚🏻😔border boy🤚🏻😔",
+          "id": 1384243293320450054,
+          "id_str": "1384243293320450054",
+          "indices": [
+            19,
+            33
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809954821271985",
+    "author_id": 1660976519911727104,
+    "conversation_id": 2105809954821271985,
+    "created_at": "2026-10-01 23:59:51+00:00",
+    "text": "#台風の進路　#台風27号\n昨夜21時初期値のいろんなAIモデルの進路予測\n\nモデル間のブレは小さく120時間後の位置も関東のはるか沖合でまとまっている\n\nなお、黒線と予想勢力はAIではなくアメリカ合同台風警報センターの公式となる\n\n※RAMMBのHPから出典し加工 https://t.co/w4IEqlNzXu",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 7,
+      "reply_count": 1,
+      "like_count": 50,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [
+        {
+          "indices": [
+            0,
+            6
+          ],
+          "text": "台風の進路"
+        },
+        {
+          "indices": [
+            7,
+            13
+          ],
+          "text": "台風27号"
+        }
+      ],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809949703954508",
+    "author_id": 258878289,
+    "conversation_id": 2105809949703954508,
+    "created_at": "2026-10-01 23:59:50+00:00",
+    "text": "🚨 $PLTR x ARMADA: PALANTIR IS TAKING SOVEREIGN AI BEYOND THE TRADITIONAL DATA CENTER.\n\nGood evening, everyone. Another interesting partnership from Palantir today.\n\n$PLTR just announced a partnership with Armada to bring its Sovereign AI Operating System into modular data centers that governments and enterprises can actually own and control.\n\nNow, here's what caught my attention. Armada builds modular AI data centers called Galleons. \n\nThese can be deployed closer to where electricity is already available, with the companies targeting deployment in months rather than waiting years for traditional infrastructure.\n\nPalantir brings AIP, Foundry, Ontology and Apollo. Armada brings the physical infrastructure, computing environment and distributed network connecting those sites.\n\nCustomers can run open-weight AI models, fine tune them using their own proprietary data and operate everything without depending on an external cloud. \n\nThese systems can even operate completely disconnected from outside networks when required.\n\nThink about defense installations, remote industrial facilities, government agencies and organizations handling extremely sensitive information.\n\nThey might want powerful AI, but they certainly don't want their most valuable data leaving their own infrastructure.\n\nPalantir already announced its sovereign AI reference architecture with $NVDA in March and its sovereign AI infrastructure partnership with $NBIS in September. Now Armada adds modular, physically deployable infrastructure to that strategy.\n\nPalantir is trying to become the software layer that operates AI regardless of where the computing infrastructure sits.\n\nIf customers increasingly demand AI infrastructure they control themselves, Palantir has another route to distribute its software into those environments.\n\nOf course, this partnership isn't a disclosed revenue contract and actual deployments will determine its financial contribution.\n\nBut I really like the direction here.\n\nThe opportunity is no longer limited to companies building massive AI campuses. It also includes organizations that want AI running on their own hardware, under their own rules, wherever they operate.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 8,
+      "reply_count": 3,
+      "like_count": 108,
+      "quote_count": 1
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [
+        {
+          "indices": [
+            2,
+            7
+          ],
+          "text": "PLTR"
+        },
+        {
+          "indices": [
+            165,
+            170
+          ],
+          "text": "PLTR"
+        },
+        {
+          "indices": [
+            1370,
+            1375
+          ],
+          "text": "NVDA"
+        },
+        {
+          "indices": [
+            1438,
+            1443
+          ],
+          "text": "NBIS"
+        }
+      ],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809949687153107",
+    "author_id": 1060997482086367233,
+    "conversation_id": 2105782184821035406,
+    "created_at": "2026-10-01 23:59:50+00:00",
+    "text": "@CleanComedian69 That’s a fair distinction—and an important one. But perhaps “commissioning” is itself a kind of tool use. After all, a director doesn’t hold every camera. An architect doesn’t lay every brick. Creation has always involved delegation—AI simply complicates where we draw that line.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 985745819788693504,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 3,
+      "like_count": 4,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "CleanComedian69",
+          "name": "Adam Yenser",
+          "id": 985745819788693504,
+          "id_str": "985745819788693504",
+          "indices": [
+            0,
+            16
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809948039131618",
+    "author_id": 2044530708752789504,
+    "conversation_id": 2105809948039131618,
+    "created_at": "2026-10-01 23:59:50+00:00",
+    "text": "Tasx free pack comes with 3 free-forever AI Agents to run your tasks with power ⚡ https://t.co/f2xhYeOSdl",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 3,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809945606394363",
+    "author_id": 604107977,
+    "conversation_id": 2105654537298358394,
+    "created_at": "2026-10-01 23:59:49+00:00",
+    "text": "@Smallzero AI isn't creative fuckwit",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1989186310490480640,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 2,
+      "like_count": 1,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "Smallzero",
+          "name": "smallzero",
+          "id": 1989186310490480640,
+          "id_str": "1989186310490480640",
+          "indices": [
+            0,
+            10
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809945501528112",
+    "author_id": 1391375280,
+    "conversation_id": 2105809945501528112,
+    "created_at": "2026-10-01 23:59:49+00:00",
+    "text": "米国　無人機などの戦闘に対応する統合軍「自律型戦争軍」を創設\nヘグセス国防長官が表明\n国防総省が無人機の試験、調達、配備を強化し「未来の戦争」プロジェクトを立ち上げます。一方ヘグセス長官は「米軍将官20％削減」も表明、いよいよ無人機・ロボットのAI戦争\nそんな戦争の被害絶対いやです。",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 8,
+      "reply_count": 0,
+      "like_count": 23,
+      "quote_count": 1
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809944691855650",
+    "author_id": 1080859174140108800,
+    "conversation_id": 2105809944691855650,
+    "created_at": "2026-10-01 23:59:49+00:00",
+    "text": "ficou muito feio pra emissora aí... meu senhor, que vergonha a forma que conduziram isso tudo.",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 1,
+      "reply_count": 10,
+      "like_count": 83,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809941353345211",
+    "author_id": 2066064216457723904,
+    "conversation_id": 2105809941353345211,
+    "created_at": "2026-10-01 23:59:48+00:00",
+    "text": "Now you have to drop the suspense and tell us what mysterious feature you just unlocked, because mine just doubles as an expensive flashlight.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 3,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809935728591188",
+    "author_id": 1514625544482086912,
+    "conversation_id": 2105770543056101754,
+    "created_at": "2026-10-01 23:59:47+00:00",
+    "text": "@calada_souPoeta Não precisa pensar, só ouvir. Acho que todas as emissoras vão macetar isso aí.\n\nE assim, o candidato do Bolsonaro tá mais pra ser o Sandro Alex que o Moro.",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": 887486896103981056,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 11,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "calada_souPoeta",
+          "name": "Jackie 👸🏿 tequila coca cola e água",
+          "id": 887486896103981056,
+          "id_str": "887486896103981056",
+          "indices": [
+            0,
+            16
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809933925040585",
+    "author_id": 1771188660110565376,
+    "conversation_id": 2105809933925040585,
+    "created_at": "2026-10-01 23:59:46+00:00",
+    "text": "aí queria muito ter voia de voltar a desenhar no digital...",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 2,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809932687937755",
+    "author_id": 119604239,
+    "conversation_id": 2105809932687937755,
+    "created_at": "2026-10-01 23:59:46+00:00",
+    "text": "お、Rails World 2026 の全トークがもう公開されてる！\n\n基調講演が4本がどれもAIの話なのね。\n\nコンテンツ量が多い、、後でみる 📝\nhttps://t.co/MYiHpGd5t7",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 2,
+      "reply_count": 0,
+      "like_count": 5,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [
+        {
+          "display_url": "rubyonrails.org/2026/10/1/rail…",
+          "expanded_url": "https://rubyonrails.org/2026/10/1/rails-world-2026-recap",
+          "indices": [
+            75,
+            98
+          ],
+          "url": "https://t.co/MYiHpGd5t7"
+        }
+      ],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809931844850146",
+    "author_id": 1110760863961501696,
+    "conversation_id": 2105796802171838827,
+    "created_at": "2026-10-01 23:59:46+00:00",
+    "text": "@tomwarren @Microsoft C'mon, don't blow up their spot. No one is going to buy a Copilot coin and they need to see a return on those AI investments SOMEHOW",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 12273252,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 3,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "tomwarren",
+          "name": "Tom Warren",
+          "id": 12273252,
+          "id_str": "12273252",
+          "indices": [
+            0,
+            10
+          ]
+        },
+        {
+          "screen_name": "Microsoft",
+          "name": "Microsoft",
+          "id": 74286565,
+          "id_str": "74286565",
+          "indices": [
+            11,
+            21
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809929495822755",
+    "author_id": 2080423763116437504,
+    "conversation_id": 2105797890660782235,
+    "created_at": "2026-10-01 23:59:45+00:00",
+    "text": "@lilykeilani011 Well, they can go fuck themselves. Im going to be the most hardcore AI evangelist for no other reason than that these idiots want me to bend to their demands.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1972826890273476608,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 5,
+      "like_count": 48,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "lilykeilani011",
+          "name": "Lily Keilani Whitmore",
+          "id": 1972826890273476608,
+          "id_str": "1972826890273476608",
+          "indices": [
+            0,
+            15
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809929185505650",
+    "author_id": 2083169550107910144,
+    "conversation_id": 2105809929185505650,
+    "created_at": "2026-10-01 23:59:45+00:00",
+    "text": "Exatamente. \n\nChora, Felina! Volta aí a relativizar neonazismo no teu perfil.",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": null,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 6,
+      "reply_count": 0,
+      "like_count": 59,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809928124526917",
+    "author_id": 1240847879931072514,
+    "conversation_id": 2105795527019249886,
+    "created_at": "2026-10-01 23:59:45+00:00",
+    "text": "@LucasRocha8_ @accessarianabr ai n tinha nem q ta no fandom né",
+    "lang": "pt",
+    "source": null,
+    "in_reply_to_user_id": 1977969658389987328,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 18,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "LucasRocha8_",
+          "name": "Lucas Rochaꕤ",
+          "id": 1977969658389987328,
+          "id_str": "1977969658389987328",
+          "indices": [
+            0,
+            13
+          ]
+        },
+        {
+          "screen_name": "accessarianabr",
+          "name": "Access Ariana",
+          "id": 1254575006136270848,
+          "id_str": "1254575006136270848",
+          "indices": [
+            14,
+            29
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809926895583570",
+    "author_id": 1405031034,
+    "conversation_id": 2105809766106947671,
+    "created_at": "2026-10-01 23:59:45+00:00",
+    "text": "🚨 𝟲𝗛𝗥𝗦 & 𝟯 𝗦𝗘𝗔𝗧𝗦 𝗟𝗘𝗙𝗧! 𝗙𝗥𝗘𝗘 𝟭𝟬𝗞 𝗗𝗘𝗦𝗜𝗚𝗡 𝗧𝗘𝗔𝗠. 𝗚𝗢𝗡𝗘 𝗧𝗢𝗡𝗜𝗚𝗛𝗧.\n → https://t.co/Ppmk5h9rw3\n\n🎯 𝗔 𝗦𝗜𝗧𝗘 𝗧𝗛𝗔𝗧 𝗗𝗢𝗘𝗦𝗡'𝗧 𝗟𝗢𝗢𝗞 𝗟𝗜𝗞𝗘 𝗘𝗩𝗘𝗥𝗬 𝗢𝗧𝗛𝗘𝗥 𝗔𝗜 𝗦𝗜𝗧𝗘. 𝗢𝗡𝗘 𝗙𝗜𝗟𝗘. 𝗬𝗢𝗨𝗥 𝗗𝗢𝗠𝗔𝗜𝗡.\n 👉 https://t.co/Ppmk5h9rw3",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1405031034,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [],
+      "urls": [
+        {
+          "display_url": "skool.com/ai-profit-lab-…",
+          "expanded_url": "https://www.skool.com/ai-profit-lab-7462/about",
+          "indices": [
+            62,
+            85
+          ],
+          "url": "https://t.co/Ppmk5h9rw3"
+        },
+        {
+          "display_url": "skool.com/ai-profit-lab-…",
+          "expanded_url": "https://www.skool.com/ai-profit-lab-7462/about",
+          "indices": [
+            166,
+            189
+          ],
+          "url": "https://t.co/Ppmk5h9rw3"
+        }
+      ],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2105809926539161879",
+    "author_id": 1456629057886785536,
+    "conversation_id": 2105804926882619771,
+    "created_at": "2026-10-01 23:59:45+00:00",
+    "text": "@oekakibisc 見るに耐えないリプ欄なんだけど八割くらいはそういう系統なんだよね\n（AI絵師は黙ってろ、や描けないんだから黙ってろ的な）\nで、最初アナログ-デジタル両方描ける人が疑問を呈した\nのがおかしいかと言われればおかしくはないと思うんだがどうだろう\n他の実績ある人でも変わらないと思うんだが",
+    "lang": "ja",
+    "source": null,
+    "in_reply_to_user_id": 719161668333228032,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 1,
+      "like_count": 8,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "oekakibisc",
+          "name": "エビロビクス",
+          "id": 719161668333228032,
+          "id_str": "719161668333228032",
+          "indices": [
+            0,
+            11
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  }
+]

@@ -1,0 +1,3854 @@
+[
+  {
+    "type": "tweet",
+    "id": "2109641484534497458",
+    "url": "https://x.com/nishad_sourov/status/2109641484534497458",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109641484534497458",
+    "text": "@AptosLabs @Aptos MEV protection built into the transaction flow is a meaningful step for Aptos DeFi.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 0,
+    "createdAt": "Mon Oct 12 13:44:59 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109630992931819928",
+    "conversationId": "2109630992931819928",
+    "inReplyToUserId": "1582127706560376832",
+    "inReplyToUsername": "AptosLabs",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1582127706560376832",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "Aptos Labs",
+          "screen_name": "AptosLabs"
+        },
+        {
+          "id_str": "1491526425580474368",
+          "indices": [
+            11,
+            17
+          ],
+          "name": "Aptos",
+          "screen_name": "Aptos"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1582127706560376832",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "AptosLabs"
+        },
+        "rest_id": "1582127706560376832"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109641140366721168",
+    "url": "https://x.com/nishad_sourov/status/2109641140366721168",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109641140366721168",
+    "text": "@Aptos Privacy where it matters, without hiding everything. That’s a practical design choice.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 4,
+    "createdAt": "Mon Oct 12 13:43:37 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109630266633531548",
+    "conversationId": "2109630266633531548",
+    "inReplyToUserId": "1491526425580474368",
+    "inReplyToUsername": "Aptos",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1491526425580474368",
+          "indices": [
+            0,
+            6
+          ],
+          "name": "Aptos",
+          "screen_name": "Aptos"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1491526425580474368",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "Aptos"
+        },
+        "rest_id": "1491526425580474368"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109639200094261255",
+    "url": "https://x.com/nishad_sourov/status/2109639200094261255",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109639200094261255",
+    "text": "@sportful The next session could decide how much pressure South Africa face in the chase.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:35:55 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109607638514458960",
+    "conversationId": "2109607638514458960",
+    "inReplyToUserId": "140556011",
+    "inReplyToUsername": "sportful",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "140556011",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "Sportful",
+          "screen_name": "sportful"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "140556011",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "sportful"
+        },
+        "rest_id": "140556011"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638743166730473",
+    "url": "https://x.com/nishad_sourov/status/2109638743166730473",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638743166730473",
+    "text": "@aiwithsally Efficiency matters when AI moves from demos into production at scale.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:34:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109606411709947961",
+    "conversationId": "2109606411709947961",
+    "inReplyToUserId": "2679336619",
+    "inReplyToUsername": "aiwithsally",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2679336619",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sally Stockholm",
+          "screen_name": "aiwithsally"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2679336619",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "aiwithsally"
+        },
+        "rest_id": "2679336619"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638504322040202",
+    "url": "https://x.com/nishad_sourov/status/2109638504322040202",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638504322040202",
+    "text": "@thedygest The gap between mobile and PC gaming keeps getting smaller. Wild to see.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:33:09 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109606167622406403",
+    "conversationId": "2109606167622406403",
+    "inReplyToUserId": "297714195",
+    "inReplyToUsername": "thedygest",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "297714195",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "The Dygest",
+          "screen_name": "thedygest"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "297714195",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "thedygest"
+        },
+        "rest_id": "297714195"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638142613733446",
+    "url": "https://x.com/nishad_sourov/status/2109638142613733446",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638142613733446",
+    "text": "@tradewithpaulo Exactly. BTC dominance alone isn’t enough; market structure and total liquidity matter too.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:31:43 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109605654185103605",
+    "conversationId": "2109605654185103605",
+    "inReplyToUserId": "187473065",
+    "inReplyToUsername": "tradewithpaulo",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "187473065",
+          "indices": [
+            0,
+            15
+          ],
+          "name": "Paolo",
+          "screen_name": "tradewithpaulo"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "187473065",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "tradewithpaulo"
+        },
+        "rest_id": "187473065"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109637735808221549",
+    "url": "https://x.com/nishad_sourov/status/2109637735808221549",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109637735808221549",
+    "text": "@aleximarkett We’re probably underestimating AI because most people haven’t explored its full potential yet.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:30:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109603475369676937",
+    "conversationId": "2109603475369676937",
+    "inReplyToUserId": "1506815147544821762",
+    "inReplyToUsername": "aleximarkett",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1506815147544821762",
+          "indices": [
+            0,
+            13
+          ],
+          "name": "alexi",
+          "screen_name": "aleximarkett"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1506815147544821762",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "aleximarkett"
+        },
+        "rest_id": "1506815147544821762"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634309628035194",
+    "url": "https://x.com/nishad_sourov/status/2109634309628035194",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634309628035194",
+    "text": "@noralily778 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:16:29 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109625128476676375",
+    "conversationId": "2109625128476676375",
+    "inReplyToUserId": "1568485276229730308",
+    "inReplyToUsername": "noralily778",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1568485276229730308",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Nora Lily🦋",
+          "screen_name": "noralily778"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1568485276229730308",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "noralily778"
+        },
+        "rest_id": "1568485276229730308"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634281022829011",
+    "url": "https://x.com/nishad_sourov/status/2109634281022829011",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634281022829011",
+    "text": "@Prince_of_web3_ @6333T I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 19,
+    "createdAt": "Mon Oct 12 13:16:22 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109627359217279196",
+    "conversationId": "2109627359217279196",
+    "inReplyToUserId": "1637131274258087940",
+    "inReplyToUsername": "Prince_of_web3_",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1637131274258087940",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "𝙊𝙓_𝙋𝙧𝙞𝙣𝙘𝙚",
+          "screen_name": "Prince_of_web3_"
+        },
+        {
+          "id_str": "1175200095651999744",
+          "indices": [
+            17,
+            23
+          ],
+          "name": "ʍօǟȶɦ",
+          "screen_name": "6333T"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1637131274258087940",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "Prince_of_web3_"
+        },
+        "rest_id": "1637131274258087940"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634248311538164",
+    "url": "https://x.com/nishad_sourov/status/2109634248311538164",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634248311538164",
+    "text": "@zino6788 @malik_alee66879 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 6,
+    "createdAt": "Mon Oct 12 13:16:14 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109624980564574673",
+    "conversationId": "2109624980564574673",
+    "inReplyToUserId": "1645431642729721857",
+    "inReplyToUsername": "zino6788",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1645431642729721857",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "zino",
+          "screen_name": "zino6788"
+        },
+        {
+          "id_str": "2028717692581183488",
+          "indices": [
+            10,
+            26
+          ],
+          "name": "Aleena sky",
+          "screen_name": "malik_alee66879"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1645431642729721857",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "zino6788"
+        },
+        "rest_id": "1645431642729721857"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634214715121918",
+    "url": "https://x.com/nishad_sourov/status/2109634214715121918",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634214715121918",
+    "text": "@hansonhihihi @Giii5ol I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:16:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109631775593136247",
+    "conversationId": "2109631775593136247",
+    "inReplyToUserId": "2083723999750791168",
+    "inReplyToUsername": "hansonhihihi",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2083723999750791168",
+          "indices": [
+            0,
+            13
+          ],
+          "name": "hansonhihihi",
+          "screen_name": "hansonhihihi"
+        },
+        {
+          "id_str": "261618426",
+          "indices": [
+            14,
+            22
+          ],
+          "name": "𝙊𝙎𝙈𝘼𝙉",
+          "screen_name": "Giii5ol"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2083723999750791168",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "hansonhihihi"
+        },
+        "rest_id": "2083723999750791168"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633814486212864",
+    "url": "https://x.com/nishad_sourov/status/2109633814486212864",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633814486212864",
+    "text": "@rrr981532 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 11,
+    "createdAt": "Mon Oct 12 13:14:31 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109633421039284354",
+    "conversationId": "2109633421039284354",
+    "inReplyToUserId": "1639246159280762885",
+    "inReplyToUsername": "rrr981532",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1639246159280762885",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "Rayhan",
+          "screen_name": "rrr981532"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1639246159280762885",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "rrr981532"
+        },
+        "rest_id": "1639246159280762885"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633774539681888",
+    "url": "https://x.com/nishad_sourov/status/2109633774539681888",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633774539681888",
+    "text": "@MahiraVibes I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 8,
+    "createdAt": "Mon Oct 12 13:14:21 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109633289564942587",
+    "conversationId": "2109633289564942587",
+    "inReplyToUserId": "2079873414622277632",
+    "inReplyToUsername": "MahiraVibes",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2079873414622277632",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "𝑴𝒂𝒉𝒊𝒓𝒂 🦋",
+          "screen_name": "MahiraVibes"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2079873414622277632",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "MahiraVibes"
+        },
+        "rest_id": "2079873414622277632"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633749113831459",
+    "url": "https://x.com/nishad_sourov/status/2109633749113831459",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633749113831459",
+    "text": "@SamuelIwuo23787 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:14:15 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109626562450501853",
+    "conversationId": "2109626562450501853",
+    "inReplyToUserId": "1899112073218445312",
+    "inReplyToUsername": "SamuelIwuo23787",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1899112073218445312",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "Sammy_white_news",
+          "screen_name": "SamuelIwuo23787"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1899112073218445312",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "SamuelIwuo23787"
+        },
+        "rest_id": "1899112073218445312"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633693530960105",
+    "url": "https://x.com/nishad_sourov/status/2109633693530960105",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633693530960105",
+    "text": "@SajidAli_AI I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 5,
+    "createdAt": "Mon Oct 12 13:14:02 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632766610722999",
+    "conversationId": "2109632766610722999",
+    "inReplyToUserId": "2065688831253491712",
+    "inReplyToUsername": "SajidAli_AI",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2065688831253491712",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sajid AI",
+          "screen_name": "SajidAli_AI"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2065688831253491712",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "SajidAli_AI"
+        },
+        "rest_id": "2065688831253491712"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633627424518244",
+    "url": "https://x.com/nishad_sourov/status/2109633627424518244",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633627424518244",
+    "text": "@MahiraVibes I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 8,
+    "createdAt": "Mon Oct 12 13:13:46 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632987742826892",
+    "conversationId": "2109632987742826892",
+    "inReplyToUserId": "2079873414622277632",
+    "inReplyToUsername": "MahiraVibes",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2079873414622277632",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "𝑴𝒂𝒉𝒊𝒓𝒂 🦋",
+          "screen_name": "MahiraVibes"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2079873414622277632",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "MahiraVibes"
+        },
+        "rest_id": "2079873414622277632"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633559111881168",
+    "url": "https://x.com/nishad_sourov/status/2109633559111881168",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633559111881168",
+    "text": "@Zaraglpv I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 10,
+    "createdAt": "Mon Oct 12 13:13:30 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109629368637268324",
+    "conversationId": "2109629368637268324",
+    "inReplyToUserId": "2091905798142410752",
+    "inReplyToUsername": "Zaraglpv",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2091905798142410752",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "Zara",
+          "screen_name": "Zaraglpv"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2091905798142410752",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "Zaraglpv"
+        },
+        "rest_id": "2091905798142410752"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633503994466307",
+    "url": "https://x.com/nishad_sourov/status/2109633503994466307",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633503994466307",
+    "text": "@O8Yl1O I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 16,
+    "createdAt": "Mon Oct 12 13:13:17 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632452352168238",
+    "conversationId": "2109632452352168238",
+    "inReplyToUserId": "1828060687102324736",
+    "inReplyToUsername": "O8Yl1O",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1828060687102324736",
+          "indices": [
+            0,
+            7
+          ],
+          "name": "Ali mohmmed | علي",
+          "screen_name": "O8Yl1O"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1828060687102324736",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "O8Yl1O"
+        },
+        "rest_id": "1828060687102324736"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633423019217014",
+    "url": "https://x.com/nishad_sourov/status/2109633423019217014",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633423019217014",
+    "text": "@SamuelIwuo23787 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:12:57 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109626815652254194",
+    "conversationId": "2109626815652254194",
+    "inReplyToUserId": "1899112073218445312",
+    "inReplyToUsername": "SamuelIwuo23787",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1899112073218445312",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "Sammy_white_news",
+          "screen_name": "SamuelIwuo23787"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "1899112073218445312",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "SamuelIwuo23787"
+        },
+        "rest_id": "1899112073218445312"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633395232063762",
+    "url": "https://x.com/nishad_sourov/status/2109633395232063762",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633395232063762",
+    "text": "@SajidAli_AI I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 1,
+    "createdAt": "Mon Oct 12 13:12:51 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109620527300047149",
+    "conversationId": "2109620527300047149",
+    "inReplyToUserId": "2065688831253491712",
+    "inReplyToUsername": "SajidAli_AI",
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2065688831253491712",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sajid AI",
+          "screen_name": "SajidAli_AI"
+        }
+      ]
+    },
+    "reply_to_user_results": {
+      "rest_id": "2065688831253491712",
+      "result": {
+        "__typename": "User",
+        "core": {
+          "screen_name": "SajidAli_AI"
+        },
+        "rest_id": "2065688831253491712"
+      }
+    },
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109641484534497458",
+    "url": "https://x.com/nishad_sourov/status/2109641484534497458",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109641484534497458",
+    "text": "@AptosLabs @Aptos MEV protection built into the transaction flow is a meaningful step for Aptos DeFi.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 0,
+    "createdAt": "Mon Oct 12 13:44:59 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109630992931819928",
+    "conversationId": "2109630992931819928",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1582127706560376832",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "Aptos Labs",
+          "screen_name": "AptosLabs"
+        },
+        {
+          "id_str": "1491526425580474368",
+          "indices": [
+            11,
+            17
+          ],
+          "name": "Aptos",
+          "screen_name": "Aptos"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109641140366721168",
+    "url": "https://x.com/nishad_sourov/status/2109641140366721168",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109641140366721168",
+    "text": "@Aptos Privacy where it matters, without hiding everything. That’s a practical design choice.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 4,
+    "createdAt": "Mon Oct 12 13:43:37 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109630266633531548",
+    "conversationId": "2109630266633531548",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1491526425580474368",
+          "indices": [
+            0,
+            6
+          ],
+          "name": "Aptos",
+          "screen_name": "Aptos"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109639200094261255",
+    "url": "https://x.com/nishad_sourov/status/2109639200094261255",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109639200094261255",
+    "text": "@sportful The next session could decide how much pressure South Africa face in the chase.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:35:55 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109607638514458960",
+    "conversationId": "2109607638514458960",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "140556011",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "Sportful",
+          "screen_name": "sportful"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638743166730473",
+    "url": "https://x.com/nishad_sourov/status/2109638743166730473",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638743166730473",
+    "text": "@aiwithsally Efficiency matters when AI moves from demos into production at scale.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:34:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109606411709947961",
+    "conversationId": "2109606411709947961",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2679336619",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sally Stockholm",
+          "screen_name": "aiwithsally"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638504322040202",
+    "url": "https://x.com/nishad_sourov/status/2109638504322040202",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638504322040202",
+    "text": "@thedygest The gap between mobile and PC gaming keeps getting smaller. Wild to see.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:33:09 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109606167622406403",
+    "conversationId": "2109606167622406403",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "297714195",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "The Dygest",
+          "screen_name": "thedygest"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109638142613733446",
+    "url": "https://x.com/nishad_sourov/status/2109638142613733446",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109638142613733446",
+    "text": "@tradewithpaulo Exactly. BTC dominance alone isn’t enough; market structure and total liquidity matter too.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:31:43 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109605654185103605",
+    "conversationId": "2109605654185103605",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "187473065",
+          "indices": [
+            0,
+            15
+          ],
+          "name": "Paolo",
+          "screen_name": "tradewithpaulo"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109637735808221549",
+    "url": "https://x.com/nishad_sourov/status/2109637735808221549",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109637735808221549",
+    "text": "@aleximarkett We’re probably underestimating AI because most people haven’t explored its full potential yet.",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:30:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109603475369676937",
+    "conversationId": "2109603475369676937",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1506815147544821762",
+          "indices": [
+            0,
+            13
+          ],
+          "name": "alexi",
+          "screen_name": "aleximarkett"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634309628035194",
+    "url": "https://x.com/nishad_sourov/status/2109634309628035194",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634309628035194",
+    "text": "@noralily778 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:16:29 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109625128476676375",
+    "conversationId": "2109625128476676375",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1568485276229730308",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Nora Lily🦋",
+          "screen_name": "noralily778"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634281022829011",
+    "url": "https://x.com/nishad_sourov/status/2109634281022829011",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634281022829011",
+    "text": "@Prince_of_web3_ @6333T I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 19,
+    "createdAt": "Mon Oct 12 13:16:22 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109627359217279196",
+    "conversationId": "2109627359217279196",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1637131274258087940",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "𝙊𝙓_𝙋𝙧𝙞𝙣𝙘𝙚",
+          "screen_name": "Prince_of_web3_"
+        },
+        {
+          "id_str": "1175200095651999744",
+          "indices": [
+            17,
+            23
+          ],
+          "name": "ʍօǟȶɦ",
+          "screen_name": "6333T"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634248311538164",
+    "url": "https://x.com/nishad_sourov/status/2109634248311538164",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634248311538164",
+    "text": "@zino6788 @malik_alee66879 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 6,
+    "createdAt": "Mon Oct 12 13:16:14 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109624980564574673",
+    "conversationId": "2109624980564574673",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1645431642729721857",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "zino",
+          "screen_name": "zino6788"
+        },
+        {
+          "id_str": "2028717692581183488",
+          "indices": [
+            10,
+            26
+          ],
+          "name": "Aleena sky",
+          "screen_name": "malik_alee66879"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109634214715121918",
+    "url": "https://x.com/nishad_sourov/status/2109634214715121918",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109634214715121918",
+    "text": "@hansonhihihi @Giii5ol I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:16:06 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109631775593136247",
+    "conversationId": "2109631775593136247",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2083723999750791168",
+          "indices": [
+            0,
+            13
+          ],
+          "name": "hansonhihihi",
+          "screen_name": "hansonhihihi"
+        },
+        {
+          "id_str": "261618426",
+          "indices": [
+            14,
+            22
+          ],
+          "name": "𝙊𝙎𝙈𝘼𝙉",
+          "screen_name": "Giii5ol"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633814486212864",
+    "url": "https://x.com/nishad_sourov/status/2109633814486212864",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633814486212864",
+    "text": "@rrr981532 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 11,
+    "createdAt": "Mon Oct 12 13:14:31 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109633421039284354",
+    "conversationId": "2109633421039284354",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1639246159280762885",
+          "indices": [
+            0,
+            10
+          ],
+          "name": "Rayhan",
+          "screen_name": "rrr981532"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633774539681888",
+    "url": "https://x.com/nishad_sourov/status/2109633774539681888",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633774539681888",
+    "text": "@MahiraVibes I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 8,
+    "createdAt": "Mon Oct 12 13:14:21 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109633289564942587",
+    "conversationId": "2109633289564942587",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2079873414622277632",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "𝑴𝒂𝒉𝒊𝒓𝒂 🦋",
+          "screen_name": "MahiraVibes"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633749113831459",
+    "url": "https://x.com/nishad_sourov/status/2109633749113831459",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633749113831459",
+    "text": "@SamuelIwuo23787 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 3,
+    "createdAt": "Mon Oct 12 13:14:15 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109626562450501853",
+    "conversationId": "2109626562450501853",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1899112073218445312",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "Sammy_white_news",
+          "screen_name": "SamuelIwuo23787"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633693530960105",
+    "url": "https://x.com/nishad_sourov/status/2109633693530960105",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633693530960105",
+    "text": "@SajidAli_AI I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 5,
+    "createdAt": "Mon Oct 12 13:14:02 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632766610722999",
+    "conversationId": "2109632766610722999",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2065688831253491712",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sajid AI",
+          "screen_name": "SajidAli_AI"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633627424518244",
+    "url": "https://x.com/nishad_sourov/status/2109633627424518244",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633627424518244",
+    "text": "@MahiraVibes I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 8,
+    "createdAt": "Mon Oct 12 13:13:46 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632987742826892",
+    "conversationId": "2109632987742826892",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2079873414622277632",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "𝑴𝒂𝒉𝒊𝒓𝒂 🦋",
+          "screen_name": "MahiraVibes"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633559111881168",
+    "url": "https://x.com/nishad_sourov/status/2109633559111881168",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633559111881168",
+    "text": "@Zaraglpv I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 10,
+    "createdAt": "Mon Oct 12 13:13:30 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109629368637268324",
+    "conversationId": "2109629368637268324",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2091905798142410752",
+          "indices": [
+            0,
+            9
+          ],
+          "name": "Zara",
+          "screen_name": "Zaraglpv"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633503994466307",
+    "url": "https://x.com/nishad_sourov/status/2109633503994466307",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633503994466307",
+    "text": "@O8Yl1O I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 1,
+    "quoteCount": 0,
+    "viewCount": 16,
+    "createdAt": "Mon Oct 12 13:13:17 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109632452352168238",
+    "conversationId": "2109632452352168238",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1828060687102324736",
+          "indices": [
+            0,
+            7
+          ],
+          "name": "Ali mohmmed | علي",
+          "screen_name": "O8Yl1O"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633423019217014",
+    "url": "https://x.com/nishad_sourov/status/2109633423019217014",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633423019217014",
+    "text": "@SamuelIwuo23787 I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 2,
+    "createdAt": "Mon Oct 12 13:12:57 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109626815652254194",
+    "conversationId": "2109626815652254194",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "1899112073218445312",
+          "indices": [
+            0,
+            16
+          ],
+          "name": "Sammy_white_news",
+          "screen_name": "SamuelIwuo23787"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  },
+  {
+    "type": "tweet",
+    "id": "2109633395232063762",
+    "url": "https://x.com/nishad_sourov/status/2109633395232063762",
+    "twitterUrl": "https://twitter.com/nishad_sourov/status/2109633395232063762",
+    "text": "@SajidAli_AI I will follow back immediately 🔥",
+    "source": "",
+    "retweetCount": 0,
+    "replyCount": 0,
+    "likeCount": 0,
+    "quoteCount": 0,
+    "viewCount": 1,
+    "createdAt": "Mon Oct 12 13:12:51 +0000 2026",
+    "lang": "en",
+    "bookmarkCount": 0,
+    "isReply": true,
+    "inReplyToId": "2109620527300047149",
+    "conversationId": "2109620527300047149",
+    "inReplyToUserId": null,
+    "inReplyToUsername": null,
+    "isPinned": false,
+    "author": {
+      "type": "user",
+      "userName": "nishad_sourov",
+      "url": "https://x.com/nishad_sourov",
+      "twitterUrl": "https://twitter.com/nishad_sourov",
+      "id": "1970724543871479808",
+      "name": "Nishad",
+      "isVerified": false,
+      "isBlueVerified": true,
+      "profilePicture": "https://pbs.twimg.com/profile_images/1972752691433701377/UL1OLq-a_normal.jpg",
+      "coverPicture": "https://pbs.twimg.com/profile_banners/1970724543871479808/1786813608",
+      "description": "",
+      "location": "",
+      "followers": 4508,
+      "following": 4320,
+      "status": "",
+      "canDm": false,
+      "canMediaTag": true,
+      "createdAt": "Wed Sep 24 05:39:04 +0000 2025",
+      "entities": {
+        "description": {
+          "urls": []
+        },
+        "url": {}
+      },
+      "fastFollowersCount": 0,
+      "favouritesCount": 14931,
+      "hasCustomTimelines": true,
+      "isTranslator": false,
+      "mediaCount": 373,
+      "statusesCount": 8122,
+      "withheldInCountries": [],
+      "affiliatesHighlightedLabel": {},
+      "possiblySensitive": false,
+      "pinnedTweetIds": [
+        "2082877368423887314"
+      ],
+      "profile_bio": {
+        "description": "No legacy to inherit. I’m building my own.",
+        "entities": {
+          "description": {}
+        }
+      },
+      "isAutomated": false,
+      "automatedBy": null
+    },
+    "extendedEntities": {},
+    "card": null,
+    "place": {},
+    "entities": {
+      "user_mentions": [
+        {
+          "id_str": "2065688831253491712",
+          "indices": [
+            0,
+            12
+          ],
+          "name": "Sajid AI",
+          "screen_name": "SajidAli_AI"
+        }
+      ]
+    },
+    "reply_to_user_results": null,
+    "quoted_tweet_results": null,
+    "quoted_tweet": null,
+    "retweeted_tweet": null,
+    "isConversationControlled": false,
+    "searchTermIndex": 0
+  }
+]

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "t2109641484534497458",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109630992931819928,
+    "created_at": "2026-10-12 13:44:59+00:00",
+    "text": "@AptosLabs @Aptos MEV protection built into the transaction flow is a meaningful step for Aptos DeFi.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1582127706560376832,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "AptosLabs",
+          "name": "Aptos Labs",
+          "id": 1582127706560376832,
+          "id_str": "1582127706560376832",
+          "indices": [
+            0,
+            10
+          ]
+        },
+        {
+          "screen_name": "Aptos",
+          "name": "Aptos",
+          "id": 1491526425580474368,
+          "id_str": "1491526425580474368",
+          "indices": [
+            11,
+            17
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109641140366721168",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109630266633531548,
+    "created_at": "2026-10-12 13:43:37+00:00",
+    "text": "@Aptos Privacy where it matters, without hiding everything. That’s a practical design choice.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1491526425580474368,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "Aptos",
+          "name": "Aptos",
+          "id": 1491526425580474368,
+          "id_str": "1491526425580474368",
+          "indices": [
+            0,
+            6
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109639200094261255",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109607638514458960,
+    "created_at": "2026-10-12 13:35:55+00:00",
+    "text": "@sportful The next session could decide how much pressure South Africa face in the chase.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 140556011,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "sportful",
+          "name": "Sportful",
+          "id": 140556011,
+          "id_str": "140556011",
+          "indices": [
+            0,
+            9
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109638743166730473",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109606411709947961,
+    "created_at": "2026-10-12 13:34:06+00:00",
+    "text": "@aiwithsally Efficiency matters when AI moves from demos into production at scale.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 2679336619,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "aiwithsally",
+          "name": "Sally Stockholm",
+          "id": 2679336619,
+          "id_str": "2679336619",
+          "indices": [
+            0,
+            12
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109638504322040202",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109606167622406403,
+    "created_at": "2026-10-12 13:33:09+00:00",
+    "text": "@thedygest The gap between mobile and PC gaming keeps getting smaller. Wild to see.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 297714195,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "thedygest",
+          "name": "The Dygest",
+          "id": 297714195,
+          "id_str": "297714195",
+          "indices": [
+            0,
+            10
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109638142613733446",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109605654185103605,
+    "created_at": "2026-10-12 13:31:43+00:00",
+    "text": "@tradewithpaulo Exactly. BTC dominance alone isn’t enough; market structure and total liquidity matter too.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 187473065,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "tradewithpaulo",
+          "name": "Paolo",
+          "id": 187473065,
+          "id_str": "187473065",
+          "indices": [
+            0,
+            15
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109637735808221549",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109603475369676937,
+    "created_at": "2026-10-12 13:30:06+00:00",
+    "text": "@aleximarkett We’re probably underestimating AI because most people haven’t explored its full potential yet.",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1506815147544821762,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "aleximarkett",
+          "name": "alexi",
+          "id": 1506815147544821762,
+          "id_str": "1506815147544821762",
+          "indices": [
+            0,
+            13
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109634309628035194",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109625128476676375,
+    "created_at": "2026-10-12 13:16:29+00:00",
+    "text": "@noralily778 I will follow back immediately 🔥",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1568485276229730308,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "noralily778",
+          "name": "Nora Lily🦋",
+          "id": 1568485276229730308,
+          "id_str": "1568485276229730308",
+          "indices": [
+            0,
+            12
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109634281022829011",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109627359217279196,
+    "created_at": "2026-10-12 13:16:22+00:00",
+    "text": "@Prince_of_web3_ @6333T I will follow back immediately 🔥",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1637131274258087940,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 1,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "Prince_of_web3_",
+          "name": "𝙊𝙓_𝙋𝙧𝙞𝙣𝙘𝙚",
+          "id": 1637131274258087940,
+          "id_str": "1637131274258087940",
+          "indices": [
+            0,
+            16
+          ]
+        },
+        {
+          "screen_name": "6333T",
+          "name": "ʍօǟȶɦ",
+          "id": 1175200095651999744,
+          "id_str": "1175200095651999744",
+          "indices": [
+            17,
+            23
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  },
+  {
+    "id": "t2109634248311538164",
+    "author_id": 1970724543871479808,
+    "conversation_id": 2109624980564574673,
+    "created_at": "2026-10-12 13:16:14+00:00",
+    "text": "@zino6788 @malik_alee66879 I will follow back immediately 🔥",
+    "lang": "en",
+    "source": null,
+    "in_reply_to_user_id": 1645431642729721857,
+    "possibly_sensitive": false,
+    "public_metrics": {
+      "retweet_count": 0,
+      "reply_count": 0,
+      "like_count": 0,
+      "quote_count": 0
+    },
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "user_mentions": [
+        {
+          "screen_name": "zino6788",
+          "name": "zino",
+          "id": 1645431642729721857,
+          "id_str": "1645431642729721857",
+          "indices": [
+            0,
+            9
+          ]
+        },
+        {
+          "screen_name": "malik_alee66879",
+          "name": "Aleena sky",
+          "id": 2028717692581183488,
+          "id_str": "2028717692581183488",
+          "indices": [
+            10,
+            26
+          ]
+        }
+      ],
+      "urls": [],
+      "media": []
+    },
+    "attachments": null,
+    "context_annotations": null,
+    "geo": null,
+    "referenced_tweets": null,
+    "reply_settings": null,
+    "withheld": null
+  }
+]
