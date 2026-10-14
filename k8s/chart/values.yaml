@@ -1,0 +1,11 @@
+minio:
+  rootUser: admin
+  rootPassword: admin123
+  storage: 200Gi
+  image: pgsty/minio:latest
+  namespace: minio
+  existingPvc: minio-data
+
+spark:
+  namespace: spark
+  webhook: true
