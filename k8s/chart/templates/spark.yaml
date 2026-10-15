@@ -1,11 +1,4 @@
 # k8s/chart/templates/spark.yaml
-# Spark Operator is a CRD-based operator, so we install it via its own Helm chart.
-# This template just creates the namespace and service account for Spark jobs.
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: {{ .Values.spark.namespace }}
----
 apiVersion: v1
 kind: ServiceAccount
 metadata:

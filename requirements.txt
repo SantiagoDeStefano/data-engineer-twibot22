@@ -1,3 +1,4 @@
 ijson
 pandas
 boto3
+pyspark

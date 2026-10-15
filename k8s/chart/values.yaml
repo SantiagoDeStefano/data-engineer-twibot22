@@ -1,11 +1,25 @@
 minio:
   rootUser: admin
   rootPassword: admin123
-  storage: 200Gi
+  storage: 1000Gi
   image: pgsty/minio:latest
-  namespace: minio
+  namespace: bigdata
   existingPvc: minio-data
 
 spark:
-  namespace: spark
+  namespace: bigdata
   webhook: true
+  jobs:
+    bronzeToSilver:
+      image: spark-jobs:latest
+      mainFile: bronze_to_silver.py
+      driverMemory: "2g"
+      executorMemory: "2g"
+      executorInstances: 2
+
+spark-operator:
+  webhook:
+    enable: true
+  controller:
+    jobNamespaces:
+      - bigdata
