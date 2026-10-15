@@ -16,10 +16,3 @@ spark:
       driverMemory: "2g"
       executorMemory: "2g"
       executorInstances: 2
-
-spark-operator:
-  webhook:
-    enable: true
-  controller:
-    jobNamespaces:
-      - bigdata

@@ -1,4 +1,4 @@
-# schema.py
+# print_schema.py
 import ijson, json, pandas as pd
 
 PATH = '/mnt/d/TwiBot-22/'

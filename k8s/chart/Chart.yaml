@@ -2,7 +2,3 @@ apiVersion: v2
 name: bigdata-twibot22
 description: Big data pipeline for TwiBot-22 bot detection
 version: 0.1.0
-dependencies:
-  - name: spark-operator
-    version: "2.5.2"
-    repository: "https://kubeflow.github.io/spark-operator"

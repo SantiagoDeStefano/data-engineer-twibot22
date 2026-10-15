@@ -1,0 +1,22 @@
+# k8s/chart/templates/spark-submitter.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-submitter
+  namespace: {{ .Values.spark.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-submitter
+  template:
+    metadata:
+      labels:
+        app: spark-submitter
+    spec:
+      serviceAccountName: spark
+      containers:
+      - name: submitter
+        image: spark-jobs:latest
+        imagePullPolicy: Never
+        command: ["sleep", "infinity"]

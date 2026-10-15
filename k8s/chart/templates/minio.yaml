@@ -3,6 +3,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ .Values.minio.existingPvc }}
   namespace: {{ .Values.minio.namespace }}
+  annotations:
+    "helm.sh/resource-policy": keep
 spec:
   accessModes: [ReadWriteOnce]
   resources:

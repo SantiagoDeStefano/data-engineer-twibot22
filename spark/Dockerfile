@@ -1,5 +1,13 @@
+# spark/Dockerfile
 FROM apache/spark:3.5.3-python3
 USER root
+
+# Download jars
+RUN cd /opt/spark/jars && \
+    curl -O https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar && \
+    curl -O https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+
 RUN pip install --no-cache-dir delta-spark==3.2.1
+
 COPY bronze_to_silver.py /opt/spark/work-dir/
 USER spark

@@ -1,10 +1,17 @@
 # spark/bronze_to_silver.py
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, to_timestamp, lit, concat
+from pyspark.sql.functions import (
+    col, lit, struct, array, to_timestamp,
+    regexp_replace, substring
+)
+from pyspark.sql.types import (
+    IntegerType, LongType, StringType,
+    ArrayType, StructType, StructField, BooleanType
+)
 
-MINIO = "http://minio.minio.svc:9000"
+MINIO = "http://minio.bigdata.svc:9000"
 ACCESS = "admin"
-SECRET = "changeme123"
+SECRET = "admin123"
 BRONZE = "s3a://bronze/crawled"
 SILVER = "s3a://silver/crawled"
 
@@ -17,50 +24,112 @@ spark = (SparkSession.builder
     .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
     .getOrCreate())
 
+# --- URL struct schema for entities ---
+url_struct = ArrayType(StructType([
+    StructField("start", IntegerType()),
+    StructField("end", IntegerType()),
+    StructField("url", StringType()),
+    StructField("expanded_url", StringType()),
+    StructField("display_url", StringType()),
+]))
+
 # --- users ---
 users = spark.read.json(f"{BRONZE}/user_test.json", multiLine=True)
 users = (users
     .select(
-        "id", "username", "name", "description", "location",
-        "protected", "verified", "profile_image_url", "url",
-        "pinned_tweet_id", "withheld",
-        to_timestamp("created_at").alias("created_at"),
-        col("public_metrics.followers_count").alias("followers_count"),
-        col("public_metrics.following_count").alias("following_count"),
-        col("public_metrics.tweet_count").alias("tweet_count"),
-        col("public_metrics.listed_count").alias("listed_count"),
+        col("created_at"),
+        col("description"),
+        struct(
+            struct(
+                lit(None).cast(url_struct).alias("urls")
+            ).alias("url"),
+            struct(
+                lit(None).cast(url_struct).alias("urls")
+            ).alias("description"),
+        ).alias("entities"),
+        col("id"),
+        col("location"),
+        col("name"),
+        lit(None).cast("string").alias("pinned_tweet_id"),
+        col("profile_image_url"),
+        col("protected"),
+        struct(
+            col("followers_count").cast("int").alias("followers_count"),
+            col("following_count").cast("int").alias("following_count"),
+            col("tweet_count").cast("int").alias("tweet_count"),
+            lit(None).cast("int").alias("listed_count"),
+        ).alias("public_metrics"),
+        lit(None).cast("string").alias("url"),
+        col("username"),
+        col("verified"),
+        lit(None).cast("string").alias("withheld"),
     )
     .dropDuplicates(["id"])
 )
 users.write.mode("overwrite").json(f"{SILVER}/user.jsonl")
 
+# --- mention struct schema ---
+mention_struct = ArrayType(StructType([
+    StructField("screen_name", StringType()),
+    StructField("name", StringType()),
+    StructField("id", LongType()),
+    StructField("id_str", StringType()),
+    StructField("indices", ArrayType(IntegerType())),
+]))
+
+media_struct = ArrayType(StructType([
+    StructField("id", LongType()),
+    StructField("id_str", StringType()),
+    StructField("indices", ArrayType(IntegerType())),
+    StructField("media_url", StringType()),
+    StructField("media_url_https", StringType()),
+    StructField("url", StringType()),
+    StructField("display_url", StringType()),
+    StructField("expanded_url", StringType()),
+    StructField("type", StringType()),
+]))
+
 # --- tweets ---
 tweets = spark.read.json(f"{BRONZE}/tweet_test.json", multiLine=True)
 tweets = (tweets
     .select(
-        "id", "author_id", "text",
-        to_timestamp("created_at").alias("created_at"),
-        "conversation_id", "lang", "source",
-        "in_reply_to_user_id", "possibly_sensitive",
-        col("public_metrics.retweet_count").alias("retweet_count"),
-        col("public_metrics.reply_count").alias("reply_count"),
-        col("public_metrics.like_count").alias("like_count"),
-        col("public_metrics.quote_count").alias("quote_count"),
-        "attachments", "context_annotations", "geo",
-        "referenced_tweets", "reply_settings", "withheld",
+        lit(None).cast("string").alias("attachments"),
+        # Strip 'u' prefix from author_id, cast to long to match TwiBot-22
+        regexp_replace(col("author_id"), "^u", "").cast("long").alias("author_id"),
+        lit(None).cast("string").alias("context_annotations"),
+        col("conversation_id").cast("long"),
+        col("created_at"),
+        struct(
+            lit(None).cast(ArrayType(StringType())).alias("hashtags"),
+            lit(None).cast(ArrayType(StringType())).alias("symbols"),
+            lit(None).cast(mention_struct).alias("user_mentions"),
+            lit(None).cast(ArrayType(StringType())).alias("urls"),
+            lit(None).cast(media_struct).alias("media"),
+        ).alias("entities"),
+        lit(None).cast("string").alias("geo"),
+        col("id"),
+        col("in_reply_to_user_id").cast("long"),
+        col("lang"),
+        col("possibly_sensitive"),
+        struct(
+            col("retweet_count").cast("int").alias("retweet_count"),
+            col("reply_count").cast("int").alias("reply_count"),
+            col("like_count").cast("int").alias("like_count"),
+            col("quote_count").cast("int").alias("quote_count"),
+        ).alias("public_metrics"),
+        lit(None).cast("string").alias("referenced_tweets"),
+        lit(None).cast("string").alias("reply_settings"),
+        lit(None).cast("string").alias("source"),
+        col("text"),
+        lit(None).cast("string").alias("withheld"),
     )
-    .drop("user_id")  # TwiBot-22 doesn't have this
     .dropDuplicates(["id"])
 )
 tweets.write.mode("overwrite").json(f"{SILVER}/tweet.jsonl")
 
 # --- edges ---
-edges = spark.read.csv(f"{BRONZE}/edge_test.csv", header=True, sep="\t")
-
-# Original: all "following"
+edges = spark.read.csv(f"{BRONZE}/edge_test.csv", header=True)
 following = edges.filter(col("relation") == "following")
-
-# Flip to get "followers": B followers A means A following B
 followers = (following
     .select(
         col("target_id").alias("source_id"),
@@ -68,8 +137,6 @@ followers = (following
         col("source_id").alias("target_id"),
     )
 )
-
-# Union both
 all_edges = following.unionByName(followers)
 all_edges.write.mode("overwrite").option("header", True).csv(f"{SILVER}/edge.csv")
 
