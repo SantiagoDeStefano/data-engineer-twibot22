@@ -13,7 +13,7 @@ kubectl exec -it deploy/spark-submitter -n bigdata -- \
     --conf spark.executor.memory=1g \
     --conf spark.hadoop.fs.s3a.endpoint=http://minio.bigdata.svc:9000 \
     --conf spark.hadoop.fs.s3a.access.key=admin \
-    --conf spark.hadoop.fs.s3a.secret.key=changeme123 \
+    --conf spark.hadoop.fs.s3a.secret.key=admin123 \
     --conf spark.hadoop.fs.s3a.path.style.access=true \
     --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem \
     --conf spark.kubernetes.driver.request.cores=500m \
