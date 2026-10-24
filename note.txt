@@ -3,14 +3,14 @@ kubectl exec -it deploy/spark-submitter -n bigdata -- \
   /opt/spark/bin/spark-submit \
     --master k8s://https://kubernetes.default.svc:443 \
     --deploy-mode cluster \
-    --name bronze-to-silver \
+    --name to-delta-all \
     --conf spark.kubernetes.namespace=bigdata \
     --conf spark.kubernetes.container.image=spark-jobs:latest \
     --conf spark.kubernetes.container.image.pullPolicy=Never \
     --conf spark.kubernetes.authenticate.driver.serviceAccountName=spark \
-    --conf spark.executor.instances=1 \
-    --conf spark.driver.memory=1g \
-    --conf spark.executor.memory=1g \
+    --conf spark.executor.instances=2 \
+    --conf spark.driver.memory=4g \
+    --conf spark.executor.memory=4g \
     --conf spark.hadoop.fs.s3a.endpoint=http://minio.bigdata.svc:9000 \
     --conf spark.hadoop.fs.s3a.access.key=admin \
     --conf spark.hadoop.fs.s3a.secret.key=admin123 \
@@ -18,4 +18,4 @@ kubectl exec -it deploy/spark-submitter -n bigdata -- \
     --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem \
     --conf spark.kubernetes.driver.request.cores=500m \
     --conf spark.kubernetes.executor.request.cores=500m \
-    local:///opt/spark/work-dir/bronze_to_silver.py
+    local:///opt/spark/work-dir/to_delta.py
