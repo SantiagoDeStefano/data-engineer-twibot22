@@ -11,7 +11,8 @@ RUN cd /opt/spark/jars && \
     ls -la delta-spark_2.12-3.2.1.jar delta-storage-3.2.1.jar
 
 RUN pip install --no-cache-dir --no-deps delta-spark==3.2.1
-RUN pip install --no-cache-dir numpy==1.26.4 pandas==2.2.3 pyarrow==16.1.0 && \
+RUN python3 --version && \
+    pip install --no-cache-dir numpy==1.24.4 pandas==2.0.3 pyarrow==16.1.0 && \
     pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 
 COPY bronze_to_silver.py /opt/spark/work-dir/
