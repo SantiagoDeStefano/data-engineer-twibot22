@@ -4,10 +4,15 @@ USER root
 
 # Download jars
 RUN cd /opt/spark/jars && \
-    curl -O https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar && \
-    curl -O https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+    curl -fSLO https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.2.1/delta-spark_2.12-3.2.1.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/io/delta/delta-storage/3.2.1/delta-storage-3.2.1.jar && \
+    ls -la delta-spark_2.12-3.2.1.jar delta-storage-3.2.1.jar
 
-RUN pip install --no-cache-dir delta-spark==3.2.1
+RUN pip install --no-cache-dir --no-deps delta-spark==3.2.1
 
 COPY bronze_to_silver.py /opt/spark/work-dir/
+COPY to_delta.py /opt/spark/work-dir/
+COPY modules/ /opt/spark/work-dir/modules/
 USER spark

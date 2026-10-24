@@ -1,28 +1,22 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from typing import Callable
 
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import SparkSession
 
-from modules.user import USER_SCHEMA, read_users, validate_users, write_users
-from modules.tweet import (
-    TWEET_SCHEMA, read_tweets, stream_json_array_to_jsonl,
-    validate_tweets, write_tweets,
-)
-from modules.edge import EDGE_SCHEMA, read_edges, validate_edges, write_edges
-from modules.label import LABEL_SCHEMA, read_labels, validate_labels, write_labels
-from modules.split import SPLIT_SCHEMA, read_splits, validate_splits, write_splits
+from modules.user import read_users, validate_users, write_users
+from modules.tweet import read_tweets, validate_tweets, write_tweets
+from modules.edge import read_edges, validate_edges, write_edges
+from modules.label import read_labels, validate_labels, write_labels
+from modules.split import read_splits, validate_splits, write_splits
 
 # --- MinIO config ---
 MINIO_ENDPOINT = "http://minio.bigdata.svc:9000"
 MINIO_ACCESS = "admin"
 MINIO_SECRET = "admin123"
 
-# --- Silver paths (input) ---
+# --- Silver paths (input, TwiBot-22 only) ---
 TWIBOT_SILVER = "s3a://silver/twibot22"
-CRAWLED_SILVER = "s3a://silver/crawled"
 
 # --- Gold paths (output) ---
 GOLD = "s3a://gold"
@@ -34,7 +28,6 @@ SPLIT_DELTA_PATH = f"{GOLD}/splits"
 
 # TwiBot-22 has 9 tweet shards
 TWIBOT_TWEET_PATHS = [f"{TWIBOT_SILVER}/tweet_{i}.jsonl" for i in range(9)]
-CRAWLED_TWEET_PATH = f"{CRAWLED_SILVER}/tweet.jsonl"
 
 
 def create_spark() -> SparkSession:
@@ -55,29 +48,20 @@ def create_spark() -> SparkSession:
 
 
 def run_users(spark: SparkSession) -> None:
-    """Read users from both sources, validate, union, write Gold Delta."""
+    """Read TwiBot-22 users, validate, write Gold Delta."""
     print("Processing users ...")
 
-    twibot = read_users(spark, f"{TWIBOT_SILVER}/user.jsonl")
-    validate_users(twibot)
-    print(f"  twibot22 users: {twibot.count()}")
+    df = read_users(spark, f"{TWIBOT_SILVER}/user.jsonl")
+    validate_users(df)
+    print(f"  twibot22 users: {df.count()}")
 
-    crawled = read_users(spark, f"{CRAWLED_SILVER}/user.jsonl")
-    validate_users(crawled)
-    print(f"  crawled users: {crawled.count()}")
-
-    combined = twibot.unionByName(crawled, allowMissingColumns=True)
-    combined = combined.dropDuplicates(["id"])
-    print(f"  combined users: {combined.count()}")
-
-    write_users(combined, USER_DELTA_PATH)
+    write_users(df, USER_DELTA_PATH)
 
 
 def run_tweets(spark: SparkSession) -> None:
-    """Read tweets from both sources shard-by-shard, validate, write Gold Delta."""
+    """Read TwiBot-22 tweets shard-by-shard, validate, write Gold Delta."""
     print("Processing tweets ...")
 
-    # TwiBot-22: 9 shards, first overwrites then append
     for i, path in enumerate(TWIBOT_TWEET_PATHS):
         print(f"  twibot22 shard {i + 1}/9: {path}")
         df = read_tweets(spark, path, multiline=False)
@@ -85,30 +69,16 @@ def run_tweets(spark: SparkSession) -> None:
         write_tweets(df, TWEET_DELTA_PATH,
                      mode="overwrite" if i == 0 else "append")
 
-    # Crawled tweets: append
-    print(f"  crawled tweets: {CRAWLED_TWEET_PATH}")
-    crawled = read_tweets(spark, CRAWLED_TWEET_PATH, multiline=False)
-    validate_tweets(crawled)
-    write_tweets(crawled, TWEET_DELTA_PATH, mode="append")
-
 
 def run_edges(spark: SparkSession) -> None:
-    """Read edges from both sources, validate, union, write Gold Delta."""
+    """Read TwiBot-22 edges, validate, write Gold Delta."""
     print("Processing edges ...")
 
-    twibot = read_edges(spark, f"{TWIBOT_SILVER}/edge.csv")
-    validate_edges(twibot)
-    print(f"  twibot22 edges: {twibot.count()}")
+    df = read_edges(spark, f"{TWIBOT_SILVER}/edge.csv")
+    validate_edges(df)
+    print(f"  twibot22 edges: {df.count()}")
 
-    crawled = read_edges(spark, f"{CRAWLED_SILVER}/edge.csv")
-    validate_edges(crawled)
-    print(f"  crawled edges: {crawled.count()}")
-
-    combined = twibot.unionByName(crawled)
-    combined = combined.dropDuplicates(["source_id", "target_id", "relation"])
-    print(f"  combined edges: {combined.count()}")
-
-    write_edges(combined, EDGE_DELTA_PATH)
+    write_edges(df, EDGE_DELTA_PATH)
 
 
 def run_labels(spark: SparkSession) -> None:
