@@ -10,7 +10,7 @@ RUN cd /opt/spark/jars && \
     curl -fSLO https://repo1.maven.org/maven2/io/delta/delta-storage/3.2.1/delta-storage-3.2.1.jar && \
     ls -la delta-spark_2.12-3.2.1.jar delta-storage-3.2.1.jar
 
-RUN pip install --no-cache-dir delta-spark==3.2.1
+RUN pip install --no-cache-dir --no-deps delta-spark==3.2.1
 
 COPY bronze_to_silver.py /opt/spark/work-dir/
 COPY to_delta.py /opt/spark/work-dir/
