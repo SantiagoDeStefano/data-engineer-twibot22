@@ -1,8 +1,10 @@
-"""Gold Delta -> BotRGCN input tensors (same outputs as preprocess_1.py)."""
+"""Gold Delta -> BotRGCN input tensors, replicating preprocess_1.py exactly."""
 from __future__ import annotations
 
 import os
 import tempfile
+from datetime import datetime, timezone
+from functools import reduce
 
 import numpy as np
 import torch
@@ -12,13 +14,13 @@ from pyspark.sql import functions as F
 from modules.session import create_spark
 
 GOLD = "s3a://gold"
+SILVER = "s3a://silver/twibot22"
 PT_PATH = f"{GOLD}/pt"
 USER_INDEX_PATH = f"{GOLD}/user_index"
 USER_TEXT_PATH = f"{GOLD}/user_text"
 
-MAX_TWEETS_PER_USER = 20
-# preprocess_1.py measures account age against this date
-REFERENCE_DATE = "2020-09-05"
+TWEET_SHARDS = 9
+REFERENCE_TS = int(datetime(2020, 9, 5, tzinfo=timezone.utc).timestamp())
 DEFAULT_PROFILE_IMAGE = (
     "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
 )
@@ -28,20 +30,37 @@ def load(spark: SparkSession, name: str) -> DataFrame:
     return spark.read.format("delta").load(f"{GOLD}/{name}")
 
 
-def build_user_index(spark: SparkSession) -> DataFrame:
-    users = load(spark, "users")
-    indexed = users.withColumn("idx", F.row_number().over(Window.orderBy("id")) - 1)
-    return indexed.cache()
+def read_lines(spark: SparkSession, path: str) -> DataFrame:
+    # Spark splits a single file into byte ranges kept in offset order, so this id follows line order.
+    return spark.read.text(path).withColumn("ord", F.monotonically_increasing_id())
 
 
-def normalize_column(values: np.ndarray) -> np.ndarray:
-    arr = values.astype(np.float32)
-    std = np.nanstd(arr)
+def normalize_column(a):
+    arr = np.asarray(a, dtype=np.float32)
+    mean = arr.mean() if arr.size else 0.0
+    std = arr.std() if arr.size else 0.0
     if std > 0:
-        arr = (arr - np.nanmean(arr)) / std
+        arr = (arr - mean) / std
     else:
-        arr = np.zeros_like(arr)
-    return np.nan_to_num(arr).reshape(-1, 1)
+        arr = np.zeros_like(arr, dtype=np.float32)
+    np.nan_to_num(arr, copy=False)
+    return arr.reshape(-1, 1)
+
+
+def build_user_index(spark: SparkSession) -> DataFrame:
+    order = (
+        read_lines(spark, f"{SILVER}/user.jsonl")
+        .select(F.get_json_object("value", "$.id").alias("id"), "ord")
+        .withColumn("idx", F.row_number().over(Window.orderBy("ord")) - 1)
+        .select("id", "idx")
+    )
+    gold_users = load(spark, "users")
+    users = gold_users.join(order, "id").cache()
+
+    expected, matched = gold_users.count(), users.count()
+    if expected != matched:
+        raise ValueError(f"user index: {matched} of {expected} Gold users matched user.jsonl")
+    return users
 
 
 def save_tensors(spark: SparkSession, tensors: dict[str, torch.Tensor]) -> None:
@@ -66,50 +85,61 @@ def labels_and_splits(spark: SparkSession, users: DataFrame) -> dict[str, torch.
         .join(load(spark, "splits"), "id", "left")
         .select(
             "idx",
-            F.when(F.col("label") == "bot", 1).otherwise(0).alias("label"),
-            F.coalesce(F.col("split"), F.lit("val")).alias("split"),
+            F.when(F.coalesce(F.col("label"), F.lit("human")) != "human", 1)
+            .otherwise(0).alias("label"),
+            "split",
         )
         .toPandas()
         .sort_values("idx")
     )
     idx = pdf["idx"].to_numpy(np.int64)
+    is_train = (pdf["split"] == "train").to_numpy()
+    is_test = (pdf["split"] == "test").to_numpy()
     return {
         "label.pt": torch.from_numpy(pdf["label"].to_numpy(np.int64)),
-        "train_idx.pt": torch.from_numpy(idx[(pdf["split"] == "train").to_numpy()]),
-        "val_idx.pt": torch.from_numpy(idx[(pdf["split"] == "val").to_numpy()]),
-        "test_idx.pt": torch.from_numpy(idx[(pdf["split"] == "test").to_numpy()]),
+        "train_idx.pt": torch.LongTensor(idx[is_train]),
+        "val_idx.pt": torch.LongTensor(idx[~is_train & ~is_test]),
+        "test_idx.pt": torch.LongTensor(idx[is_test]),
     }
 
 
 def edges(spark: SparkSession, users: DataFrame) -> dict[str, torch.Tensor]:
     print("Edges ...")
     ids = users.select("id", "idx")
+    parts = F.split("value", ",")
     pdf = (
-        load(spark, "edges")
+        read_lines(spark, f"{SILVER}/edge.csv")
+        .select(
+            parts[0].alias("source_id"), parts[1].alias("relation"),
+            parts[2].alias("target_id"), "ord",
+        )
         .where(F.col("relation").isin("followers", "following"))
         .join(ids.withColumnRenamed("id", "source_id").withColumnRenamed("idx", "src"), "source_id")
         .join(ids.withColumnRenamed("id", "target_id").withColumnRenamed("idx", "tgt"), "target_id")
+        .orderBy("ord")
         .select(
             "src", "tgt",
             F.when(F.col("relation") == "followers", 0).otherwise(1).alias("etype"),
         )
         .toPandas()
     )
-    edge_index = np.vstack([pdf["src"].to_numpy(np.int64), pdf["tgt"].to_numpy(np.int64)])
+    if pdf.empty:
+        raise ValueError("edges: no followers/following edge matched a user")
+    edge_index = np.vstack((pdf["src"].to_numpy(np.int64), pdf["tgt"].to_numpy(np.int64)))
     return {
-        "edge_index.pt": torch.from_numpy(edge_index),
-        "edge_type.pt": torch.from_numpy(pdf["etype"].to_numpy(np.int64)),
+        "edge_index.pt": torch.tensor(edge_index, dtype=torch.long),
+        "edge_type.pt": torch.tensor(pdf["etype"].to_numpy(np.int64), dtype=torch.long),
     }
 
 
 def properties(users: DataFrame) -> dict[str, torch.Tensor]:
     print("Num/cat properties ...")
-    created = F.to_date(F.col("created_at").cast("timestamp"))
+    created_s = F.unix_timestamp(F.col("created_at").cast("timestamp"))
     pdf = (
         users.select(
             "idx",
             F.col("public_metrics.followers_count").alias("followers"),
-            F.datediff(F.to_date(F.lit(REFERENCE_DATE)), created).alias("active_days"),
+            F.floor((F.lit(REFERENCE_TS) - created_s) / 86400).alias("active_days"),
             F.length(F.coalesce(F.col("name"), F.lit(""))).alias("screen_name_length"),
             F.col("public_metrics.following_count").alias("following"),
             F.col("public_metrics.tweet_count").alias("tweets"),
@@ -131,40 +161,53 @@ def properties(users: DataFrame) -> dict[str, torch.Tensor]:
          for c in ["followers", "active_days", "screen_name_length", "following", "tweets"]],
         axis=1,
     )
-    cat = pdf[["protected", "verified", "default_profile_image"]].to_numpy(np.float32)
+    cat = np.vstack([
+        pdf["protected"].to_numpy(np.float32),
+        pdf["verified"].to_numpy(np.float32),
+        pdf["default_profile_image"].to_numpy(np.float32),
+    ]).T
     return {
         "num_properties_tensor.pt": torch.from_numpy(num),
-        "cat_properties_tensor.pt": torch.from_numpy(cat),
+        "cat_properties_tensor.pt": torch.from_numpy(np.ascontiguousarray(cat)),
     }
 
 
 def user_text(spark: SparkSession, users: DataFrame) -> None:
-    print("User text (description + top tweets) ...")
-    author = F.col("author_id").cast("string")
-    uid = F.when(author.startswith("u"), author).otherwise(F.concat(F.lit("u"), author))
-    recent = Window.partitionBy("uid").orderBy(F.col("created_at").desc(), F.col("id").desc())
-
-    top_tweets = (
-        load(spark, "tweets")
-        .where(F.col("text").isNotNull() & (F.col("text") != ""))
-        .select(uid.alias("uid"), "id", "created_at", "text")
-        .withColumn("rn", F.row_number().over(recent))
-        .where(F.col("rn") <= MAX_TWEETS_PER_USER)
-        .groupBy("uid")
-        .agg(F.collect_list("text").alias("tweets"))
+    print("User text (description + all tweets in file order) ...")
+    shards = [
+        read_lines(spark, f"{SILVER}/tweet_{i}.jsonl").withColumn("shard", F.lit(i))
+        for i in range(TWEET_SHARDS)
+    ]
+    tweets = reduce(DataFrame.unionByName, shards).select(
+        F.concat(F.lit("u"), F.get_json_object("value", "$.author_id")).alias("id"),
+        F.get_json_object("value", "$.text").alias("text"),
+        "shard", "ord",
     )
 
-    result = (
+    per_user = (
+        tweets.join(users.select("id", "idx"), "id")
+        .groupBy("idx")
+        .agg(
+            F.transform(
+                F.array_sort(F.collect_list(F.struct("shard", "ord", "text"))),
+                lambda t: t["text"],
+            ).alias("tweets")
+        )
+    )
+
+    (
         users.select("idx", "id", "description")
-        .join(top_tweets, users["id"] == top_tweets["uid"], "left")
+        .join(per_user, "idx", "left")
         .select(
             "idx", "id", "description",
             F.coalesce(F.col("tweets"), F.array().cast("array<string>")).alias("tweets"),
         )
+        .write.format("delta").mode("overwrite").save(USER_TEXT_PATH)
     )
-    result.write.format("delta").mode("overwrite").save(USER_TEXT_PATH)
 
-    with_tweets = load(spark, "user_text").where(F.size("tweets") > 0).count()
+    with_tweets = (
+        spark.read.format("delta").load(USER_TEXT_PATH).where(F.size("tweets") > 0).count()
+    )
     print(f"  users with tweets: {with_tweets}")
     if with_tweets == 0:
         raise ValueError("user_text: no tweet author_id matched a user id")
