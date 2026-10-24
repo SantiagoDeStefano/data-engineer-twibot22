@@ -1,19 +1,14 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from typing import Callable
 
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import SparkSession
 
-from modules.user import USER_SCHEMA, read_users, validate_users, write_users
-from modules.tweet import (
-    TWEET_SCHEMA, read_tweets, stream_json_array_to_jsonl,
-    validate_tweets, write_tweets,
-)
-from modules.edge import EDGE_SCHEMA, read_edges, validate_edges, write_edges
-from modules.label import LABEL_SCHEMA, read_labels, validate_labels, write_labels
-from modules.split import SPLIT_SCHEMA, read_splits, validate_splits, write_splits
+from modules.user import read_users, validate_users, write_users
+from modules.tweet import read_tweets, validate_tweets, write_tweets
+from modules.edge import read_edges, validate_edges, write_edges
+from modules.label import read_labels, validate_labels, write_labels
+from modules.split import read_splits, validate_splits, write_splits
 
 # --- MinIO config ---
 MINIO_ENDPOINT = "http://minio.bigdata.svc:9000"

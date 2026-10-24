@@ -10,4 +10,6 @@ RUN cd /opt/spark/jars && \
 RUN pip install --no-cache-dir delta-spark==3.2.1
 
 COPY bronze_to_silver.py /opt/spark/work-dir/
+COPY to_delta.py /opt/spark/work-dir/
+COPY modules/ /opt/spark/work-dir/modules/
 USER spark
