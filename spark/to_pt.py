@@ -73,7 +73,14 @@ def save_tensors(spark: SparkSession, tensors: dict[str, torch.Tensor]) -> None:
         for name, tensor in tensors.items():
             local = os.path.join(tmp, name)
             torch.save(tensor, local)
-            fs.copyFromLocalFile(False, True, Path(local), Path(f"{PT_PATH}/{name}"))
+            # copyFromLocalFile is broken for single files on S3A in hadoop-aws 3.3.4
+            out = fs.create(Path(f"{PT_PATH}/{name}"), True)
+            try:
+                with open(local, "rb") as f:
+                    while chunk := f.read(8 << 20):
+                        out.write(bytearray(chunk))
+            finally:
+                out.close()
             print(f"  wrote {PT_PATH}/{name} {tuple(tensor.shape)}")
 
 
