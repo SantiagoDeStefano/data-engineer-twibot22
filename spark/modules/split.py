@@ -23,7 +23,7 @@ def validate_splits(df: DataFrame) -> None:
         F.col("id").isNull()
         | (F.trim(F.col("id")) == "")
         | F.col("split").isNull()
-        | (~F.col("split").isin("train", "valid", "test"))
+        | (~F.col("split").isin("train", "val", "test"))
     )
     if invalid.limit(1).count() > 0:
         invalid.show(5, truncate=False)
