@@ -4,16 +4,12 @@ import argparse
 
 from pyspark.sql import SparkSession
 
+from modules.session import create_spark
 from modules.user import read_users, validate_users, write_users
 from modules.tweet import read_tweets, validate_tweets, write_tweets
 from modules.edge import read_edges, validate_edges, write_edges
 from modules.label import read_labels, validate_labels, write_labels
 from modules.split import read_splits, validate_splits, write_splits
-
-# --- MinIO config ---
-MINIO_ENDPOINT = "http://minio.bigdata.svc:9000"
-MINIO_ACCESS = "admin"
-MINIO_SECRET = "admin123"
 
 # --- Silver paths (input, TwiBot-22 only) ---
 TWIBOT_SILVER = "s3a://silver/twibot22"
@@ -28,23 +24,6 @@ SPLIT_DELTA_PATH = f"{GOLD}/splits"
 
 # TwiBot-22 has 9 tweet shards
 TWIBOT_TWEET_PATHS = [f"{TWIBOT_SILVER}/tweet_{i}.jsonl" for i in range(9)]
-
-
-def create_spark() -> SparkSession:
-    builder = (
-        SparkSession.builder
-        .appName("silver-to-gold-delta")
-        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
-        .config("spark.sql.catalog.spark_catalog",
-                "org.apache.spark.sql.delta.catalog.DeltaCatalog")
-        .config("spark.hadoop.fs.s3a.endpoint", MINIO_ENDPOINT)
-        .config("spark.hadoop.fs.s3a.access.key", MINIO_ACCESS)
-        .config("spark.hadoop.fs.s3a.secret.key", MINIO_SECRET)
-        .config("spark.hadoop.fs.s3a.path.style.access", "true")
-        .config("spark.hadoop.fs.s3a.impl",
-                "org.apache.hadoop.fs.s3a.S3AFileSystem")
-    )
-    return builder.getOrCreate()
 
 
 def run_users(spark: SparkSession) -> None:
@@ -120,7 +99,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    spark = create_spark()
+    spark = create_spark("silver-to-gold-delta")
     try:
         if args.only == "all":
             for name, runner in RUNNERS.items():
