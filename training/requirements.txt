@@ -1,0 +1,7 @@
+# torch: install the CUDA build separately, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+transformers
+deltalake
+pyarrow
+boto3
+tqdm
