@@ -19,3 +19,19 @@ kubectl exec -it deploy/spark-submitter -n bigdata -- \
     --conf spark.kubernetes.driver.request.cores=500m \
     --conf spark.kubernetes.executor.request.cores=500m \
     local:///opt/spark/work-dir/to_delta.py
+
+kubectl exec -it deploy/spark-submitter -n bigdata -- \
+  /opt/spark/bin/spark-submit \
+    --master k8s://https://kubernetes.default.svc:443 \
+    --deploy-mode cluster \
+    --name to-pt \
+    --conf spark.kubernetes.namespace=bigdata \
+    --conf spark.kubernetes.container.image=spark-jobs:latest \
+    --conf spark.kubernetes.container.image.pullPolicy=Never \
+    --conf spark.kubernetes.authenticate.driver.serviceAccountName=spark \
+    --conf spark.executor.instances=2 \
+    --conf spark.driver.memory=4g \
+    --conf spark.executor.memory=4g \
+    --conf spark.kubernetes.driver.request.cores=500m \
+    --conf spark.kubernetes.executor.request.cores=500m \
+    local:///opt/spark/work-dir/to_pt.py

@@ -2,3 +2,8 @@ ijson
 pandas
 boto3
 pyspark
+transformers
+deltalake
+pyarrow
+boto3
+tqdm
