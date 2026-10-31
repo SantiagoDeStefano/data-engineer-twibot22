@@ -2,7 +2,7 @@ from config.spark_config import create_spark
 from bronze.tweet import read_tweets, validate_tweets, write_tweets
 
 def main():
-  spark = create_spark()
+  spark = create_spark("bronze_tweet_job")
 
   try:
     # 1. Read raw tweets

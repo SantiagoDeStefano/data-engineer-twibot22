@@ -2,12 +2,13 @@ import os
 from pyspark.sql import SparkSession
 
 CRAWLED = "s3a://crawled"
-BRONZE = "s3a://bronze"
+BRONZE = "s3a://bronze-delta"
+SILVER = "s3a://silver-delta"
 
-def create_spark() -> SparkSession:
+def create_spark(app_name: str = "twibot22") -> SparkSession:
   return (
     SparkSession.builder
-    .appName("crawled_to_bronze")
+    .appName(app_name)
 
     # Delta Lake configuration
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
