@@ -2,7 +2,7 @@ from config.spark_config import create_spark
 from bronze.user import read_users, validate_users, write_users
 
 def main():
-  spark = create_spark()
+  spark = create_spark("bronze_user_job")
 
   try:
     # 1. Read raw users

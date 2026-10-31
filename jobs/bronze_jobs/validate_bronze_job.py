@@ -11,7 +11,7 @@ SOURCES = [
 ]
 
 def main():
-  spark = create_spark()
+  spark = create_spark("validate_bronze_job")
 
   try:
     for name, reader, validator in SOURCES:
