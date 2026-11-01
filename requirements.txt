@@ -6,4 +6,5 @@ transformers
 deltalake
 pyarrow
 boto3
-tqdm
+tqdmtorch-geometric
+scikit-learn
