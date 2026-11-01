@@ -26,7 +26,7 @@ TENSORS = [
     'train_idx.pt', 'val_idx.pt', 'test_idx.pt',
 ]
 
-EPOCHS = 200
+EPOCHS = 50
 embedding_size, lr, weight_decay = 64, 1e-2, 5e-2
 device = 'cuda:0'
 

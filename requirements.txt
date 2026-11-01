@@ -6,5 +6,7 @@ transformers
 deltalake
 pyarrow
 boto3
-tqdmtorch-geometric
+torch-geometric
 scikit-learn
+tqdm
+# pip install torch --index-url https://download.pytorch.org/whl/cu126
