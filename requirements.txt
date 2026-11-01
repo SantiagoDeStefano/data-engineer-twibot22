@@ -10,3 +10,7 @@ torch-geometric
 scikit-learn
 tqdm
 # pip install torch --index-url https://download.pytorch.org/whl/cu126
+tqdm
+torch-geometric
+scikit-learn
+mlflow==2.17.2

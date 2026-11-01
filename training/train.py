@@ -1,13 +1,15 @@
-"""BotRGCN training (original train.py) on the tensors in gold/pt/; best model goes to MinIO."""
+"""BotRGCN training (original train.py) on gold/pt/ tensors, tracked and registered in MLflow."""
+import json
 import os
 import random
 import sys
 
 import boto3
+import mlflow
+import mlflow.pytorch
 import numpy as np
 import torch
 from botocore.config import Config
-from botocore.exceptions import ClientError
 from sklearn.metrics import auc, f1_score, precision_score, recall_score, roc_curve
 from torch import nn
 
@@ -17,7 +19,9 @@ MINIO_ENDPOINT = os.environ.get('MINIO_ENDPOINT', 'http://localhost:9000')
 MINIO_ACCESS_KEY = os.environ.get('MINIO_ACCESS_KEY', 'admin')
 MINIO_SECRET_KEY = os.environ.get('MINIO_SECRET_KEY', 'admin123')
 PT_BUCKET, PT_PREFIX = 'gold', 'pt'
-MODEL_BUCKET, MODEL_PREFIX = 'models', 'botrgcn'
+MLFLOW_TRACKING_URI = os.environ.get('MLFLOW_TRACKING_URI', 'http://localhost:5000')
+EXPERIMENT = 'botrgcn'
+REGISTERED_MODEL = 'botrgcn'
 ROOT = './processed_data'
 
 TENSORS = [
@@ -43,24 +47,24 @@ def s3_client():
 
 
 def download_tensors(s3):
+    """Sync gold/pt/ into ROOT, re-downloading any file whose ETag changed; returns name -> ETag."""
     os.makedirs(ROOT, exist_ok=True)
+    etag_file = f'{ROOT}/.etags.json'
+    local_etags = json.load(open(etag_file)) if os.path.exists(etag_file) else {}
+    etags = {}
     for name in TENSORS:
+        key = f'{PT_PREFIX}/{name}'
+        etag = s3.head_object(Bucket=PT_BUCKET, Key=key)['ETag'].strip('"')
         local = f'{ROOT}/{name}'
-        if os.path.exists(local):
-            print(f'have {local}')
-            continue
-        print(f'downloading s3://{PT_BUCKET}/{PT_PREFIX}/{name}')
-        s3.download_file(PT_BUCKET, f'{PT_PREFIX}/{name}', local)
-
-
-def upload_model(s3, local, seed):
-    try:
-        s3.head_bucket(Bucket=MODEL_BUCKET)
-    except ClientError:
-        s3.create_bucket(Bucket=MODEL_BUCKET)
-    key = f'{MODEL_PREFIX}/botrgcn_best_{seed}.pt'
-    s3.upload_file(local, MODEL_BUCKET, key)
-    print(f'uploaded s3://{MODEL_BUCKET}/{key}')
+        if os.path.exists(local) and local_etags.get(name) == etag:
+            print(f'up to date {local}')
+        else:
+            print(f'downloading s3://{PT_BUCKET}/{key}')
+            s3.download_file(PT_BUCKET, key, local)
+        etags[name] = local_etags[name] = etag
+        with open(etag_file, 'w') as f:
+            json.dump(local_etags, f)
+    return etags
 
 
 def set_seed(seed=42):
@@ -93,7 +97,7 @@ def main():
     set_seed(seed)
 
     s3 = s3_client()
-    download_tensors(s3)
+    etags = download_tensors(s3)
 
     labels = load('label.pt').to(device)
     des_tensor = load('des_tensor.pt').to(device)
@@ -135,6 +139,10 @@ def main():
         recall = recall_score(label[test_idx], output[test_idx])
         fpr, tpr, thresholds = roc_curve(label[test_idx], output[test_idx], pos_label=1)
         Auc = auc(fpr, tpr)
+        metrics = {
+            'test_loss': loss_test.item(), 'test_accuracy': acc_test.item(),
+            'precision': precision, 'recall': recall, 'f1_score': f1, 'auc': Auc,
+        }
         print('Test set results:',
               'test_loss= {:.4f}'.format(loss_test.item()),
               'test_accuracy= {:.4f}'.format(acc_test.item()),
@@ -142,26 +150,46 @@ def main():
               'recall= {:.4f}'.format(recall),
               'f1_score= {:.4f}'.format(f1),
               'auc= {:.4f}'.format(Auc))
+        return metrics
 
-    model.apply(init_weights)
-    best_val_acc = -1.0
-    best_model_path = f'{ROOT}/botrgcn_best_{seed}.pt'
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+    mlflow.set_experiment(EXPERIMENT)
+    with mlflow.start_run(run_name=f'seed-{seed}'):
+        mlflow.log_params({
+            'seed': seed, 'epochs': EPOCHS, 'embedding_size': embedding_size,
+            'lr': lr, 'weight_decay': weight_decay, 'dropout': model.dropout,
+        })
+        mlflow.set_tags({f'data.{name}': etag for name, etag in etags.items()})
 
-    for epoch in range(EPOCHS):
-        _, acc_val, _ = train(epoch)
-        current_val = acc_val.item()
-        if current_val > best_val_acc:
-            best_val_acc = current_val
-            torch.save(model.state_dict(), best_model_path)
-            print('Saved best model at epoch {:04d} with acc_val: {:.4f}'.format(epoch + 1, best_val_acc))
+        model.apply(init_weights)
+        best_val_acc = -1.0
+        best_model_path = f'{ROOT}/botrgcn_best_{seed}.pt'
 
-    print('Best validation accuracy: {:.4f}'.format(best_val_acc))
-    print('Best model saved to: {}'.format(best_model_path))
+        for epoch in range(EPOCHS):
+            acc_train, acc_val, loss_train = train(epoch)
+            mlflow.log_metrics({
+                'loss_train': loss_train.item(), 'acc_train': acc_train.item(), 'acc_val': acc_val.item(),
+            }, step=epoch + 1)
+            current_val = acc_val.item()
+            if current_val > best_val_acc:
+                best_val_acc = current_val
+                torch.save(model.state_dict(), best_model_path)
+                print('Saved best model at epoch {:04d} with acc_val: {:.4f}'.format(epoch + 1, best_val_acc))
 
-    model.load_state_dict(torch.load(best_model_path))
-    test()
-    upload_model(s3, best_model_path, seed)
+        print('Best validation accuracy: {:.4f}'.format(best_val_acc))
+        print('Best model saved to: {}'.format(best_model_path))
 
+        model.load_state_dict(torch.load(best_model_path))
+        mlflow.log_metric('best_val_accuracy', best_val_acc)
+        mlflow.log_metrics(test())
+
+        mlflow.pytorch.log_model(
+            model.to('cpu'),
+            artifact_path='model',
+            registered_model_name=REGISTERED_MODEL,
+            code_paths=[os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model.py')],
+        )
+        print(f'registered model {REGISTERED_MODEL!r} in MLflow ({MLFLOW_TRACKING_URI})')
 
 if __name__ == '__main__':
     main()
