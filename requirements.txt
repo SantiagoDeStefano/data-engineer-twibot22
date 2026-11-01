@@ -8,3 +8,4 @@ pyarrow
 boto3
 tqdmtorch-geometric
 scikit-learn
+mlflow==2.17.2

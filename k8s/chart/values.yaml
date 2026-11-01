@@ -6,6 +6,12 @@ minio:
   namespace: bigdata
   existingPvc: minio-data
 
+mlflow:
+  namespace: bigdata
+  image: ghcr.io/mlflow/mlflow:v2.17.2
+  bucket: mlflow
+  storage: 5Gi
+
 spark:
   namespace: bigdata
   webhook: true

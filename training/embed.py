@@ -1,4 +1,5 @@
 """preprocess_2.py on Gold: RoBERTa embeddings of user descriptions and tweets."""
+import json
 import os
 
 import boto3
@@ -164,9 +165,16 @@ def upload(names):
         config=Config(signature_version='s3v4'),
         region_name='us-east-1',
     )
+    # Record the uploaded ETags so train.py knows these local copies match MinIO.
+    etag_file = f'{OUT_DIR}/.etags.json'
+    etags = json.load(open(etag_file)) if os.path.exists(etag_file) else {}
     for name in names:
-        s3.upload_file(f'{OUT_DIR}/{name}', PT_BUCKET, f'{PT_PREFIX}/{name}')
-        print(f'uploaded s3://{PT_BUCKET}/{PT_PREFIX}/{name}')
+        key = f'{PT_PREFIX}/{name}'
+        s3.upload_file(f'{OUT_DIR}/{name}', PT_BUCKET, key)
+        etags[name] = s3.head_object(Bucket=PT_BUCKET, Key=key)['ETag'].strip('"')
+        print(f'uploaded s3://{PT_BUCKET}/{key}')
+    with open(etag_file, 'w') as f:
+        json.dump(etags, f)
 
 
 def main():
