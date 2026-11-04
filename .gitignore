@@ -219,3 +219,16 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 *.pt
+
+# Airflow
+airflow/logs/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/standalone_admin_password.txt
+airflow/config/simple_auth_manager_passwords.json.generated
+
+# Secrets
+.env
+
+# Local configuration
+.vscode/

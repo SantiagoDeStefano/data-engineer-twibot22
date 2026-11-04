@@ -2,6 +2,16 @@
 FROM apache/spark:3.5.3-python3
 USER root
 
+# Install Python 3.12 for Spark
+COPY --from=ghcr.io/astral-sh/uv:0.13.5 \
+    /uv /uvx /usr/local/bin/
+
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
+ENV UV_PYTHON_BIN_DIR=/usr/local/bin
+
+RUN uv python install 3.12 && \
+    /usr/local/bin/python3.12 --version
+
 # Download jars
 RUN cd /opt/spark/jars && \
     curl -fSLO https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar && \
@@ -15,7 +25,6 @@ RUN python3 --version && \
     pip install --no-cache-dir numpy==1.24.4 pandas==2.0.3 pyarrow==16.1.0 && \
     pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 
-COPY bronze_to_silver.py /opt/spark/work-dir/
 COPY to_delta.py /opt/spark/work-dir/
 COPY to_pt.py /opt/spark/work-dir/
 COPY modules/ /opt/spark/work-dir/modules/
