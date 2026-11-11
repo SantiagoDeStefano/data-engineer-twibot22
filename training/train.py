@@ -31,7 +31,7 @@ TENSORS = [
 ]
 
 EPOCHS = 50
-embedding_size, lr, weight_decay = 64, 1e-2, 5e-2
+embedding_size, lr, weight_decay = 16, 1e-2, 5e-2
 device = 'cuda:0'
 
 
