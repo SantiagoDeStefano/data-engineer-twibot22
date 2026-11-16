@@ -4,6 +4,7 @@ from pyspark.sql import SparkSession
 CRAWLED = "s3a://crawled"
 BRONZE = "s3a://bronze-delta"
 SILVER = "s3a://silver-delta"
+GOLD = "s3a://gold-delta"
 
 def create_spark(app_name: str = "twibot22") -> SparkSession:
   return (

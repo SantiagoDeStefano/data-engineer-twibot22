@@ -61,6 +61,13 @@ def silver_pipeline():
   user = create_silver_task("user")
   validate = create_silver_task("validate")
 
-  edge >> tweet >> user >> validate 
+  trigger_gold = TriggerDagRunOperator(
+    task_id = "trigger_gold_pipeline",
+    trigger_dag_id = "twibot22_gold_pipeline",
+    wait_for_completion = False,
+    retries = 0,
+  )
+
+  edge >> tweet >> user >> validate >> trigger_gold
 
 silver_pipeline()
