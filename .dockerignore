@@ -1,0 +1,4 @@
+*
+!spark/
+!jobs/
+**/__pycache__

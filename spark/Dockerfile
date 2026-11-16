@@ -1,4 +1,5 @@
-# spark/Dockerfile
+# spark/Dockerfile: build from repo root:
+#   docker build -f spark/Dockerfile -t spark-jobs:latest .
 FROM apache/spark:3.5.3-python3
 USER root
 
@@ -25,7 +26,8 @@ RUN python3 --version && \
     pip install --no-cache-dir numpy==1.24.4 pandas==2.0.3 pyarrow==16.1.0 && \
     pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 
-COPY to_delta.py /opt/spark/work-dir/
-COPY to_pt.py /opt/spark/work-dir/
-COPY modules/ /opt/spark/work-dir/modules/
+# TwiBot-22 jobs (to_delta.py, to_pt.py, modules/) + crawled medallion code (config/, bronze/, silver/, gold/)
+COPY spark/ /opt/spark/work-dir/
+COPY jobs/ /opt/spark/work-dir/jobs/
+ENV PYTHONPATH=/opt/spark/work-dir
 USER spark

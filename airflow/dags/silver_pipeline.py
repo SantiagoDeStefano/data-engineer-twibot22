@@ -1,49 +1,10 @@
 from airflow.sdk import dag
-from airflow.providers.apache.spark.operators.spark_submit import (
-  SparkSubmitOperator,
-)
 from airflow.providers.standard.operators.trigger_dagrun import (
   TriggerDagRunOperator,
 )
 from pendulum import datetime
 
-SPARK_CONF = {
-  "spark.driver.host": "airflow-scheduler",
-  "spark.driver.bindAddress": "0.0.0.0",
-  "spark.pyspark.python": "python3.12",
-  "spark.pyspark.driver.python": "python3.12",
-}
-
-JOBS_PATH = "/opt/airflow/project/jobs/silver_jobs"
-
-def create_silver_task(name: str) -> SparkSubmitOperator:
-  is_validation = name == "validate"
-
-  task_id = (
-    "validate_silver"
-    if is_validation
-    else f"silver_{name}_job"
-  )
-
-  application = (
-    "validate_silver_job.py"
-    if is_validation
-    else f"silver_{name}_job.py"
-  )
-
-  return SparkSubmitOperator(
-    task_id=task_id,
-    conn_id="spark_default",
-    application=f"{JOBS_PATH}/{application}",
-    name=f"twibot22-silver-{name}",
-    deploy_mode="client",
-    total_executor_cores=1,
-    executor_cores=1,
-    executor_memory="1g",
-    driver_memory="1g",
-    conf=SPARK_CONF,
-    retries=0,
-  )
+from spark_k8s import create_task
 
 @dag(
     dag_id="twibot22_silver_pipeline",
@@ -53,13 +14,13 @@ def create_silver_task(name: str) -> SparkSubmitOperator:
     max_active_runs=1,
     max_active_tasks=1,
     is_paused_upon_creation=True,
-    tags=["twibot22", "silver", "ggdrive"],
+    tags=["twibot22", "silver", "k8s"],
 )
 def silver_pipeline():
-  edge = create_silver_task("edge")
-  tweet = create_silver_task("tweet")
-  user = create_silver_task("user")
-  validate = create_silver_task("validate")
+  edge = create_task("silver", "edge")
+  tweet = create_task("silver", "tweet")
+  user = create_task("silver", "user")
+  validate = create_task("silver", "validate")
 
   trigger_gold = TriggerDagRunOperator(
     task_id = "trigger_gold_pipeline",
