@@ -1,4 +1,4 @@
-# Airflow metadata DB (own Postgres; the subchart's bundled Bitnami image is no longer on Docker Hub)
+# Airflow metadata DB (own Postgres; the Airflow chart's bundled Bitnami image is no longer on Docker Hub)
 # + RBAC so the scheduler (LocalExecutor runs tasks there) can spark-submit driver pods.
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -74,19 +74,9 @@ metadata:
   namespace: {{ .Values.airflowDb.namespace }}
 subjects:
 - kind: ServiceAccount
-  name: {{ .Values.airflow.scheduler.serviceAccount.name }}
+  name: {{ .Values.airflowDb.schedulerServiceAccount }}
   namespace: {{ .Values.airflowDb.namespace }}
 roleRef:
   kind: ClusterRole
   name: edit
   apiGroup: rbac.authorization.k8s.io
----
-# The subchart creates its fernet-key secret only on `helm install` (pre-install hook);
-# Airflow was added to an existing release via `helm upgrade`, so we own the secret instead.
-apiVersion: v1
-kind: Secret
-metadata:
-  name: {{ .Values.airflow.fernetKeySecretName }}
-  namespace: {{ .Values.airflowDb.namespace }}
-stringData:
-  fernet-key: {{ .Values.airflowDb.fernetKey | quote }}

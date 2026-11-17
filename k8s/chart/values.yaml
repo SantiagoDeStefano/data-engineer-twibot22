@@ -56,48 +56,4 @@ airflowDb:
   namespace: bigdata
   image: postgres:16
   storage: 5Gi
-  fernetKey: "sdLVyk6ULQQTjnhOG4kzE14IY5JCdKpSdqVGFqy1PU8="  # dev only
-
-# Official apache-airflow chart (subchart). UI: kubectl port-forward -n bigdata svc/<release>-api-server 8081:8080
-airflow:
-  airflowVersion: "3.0.0"
-  fernetKeySecretName: airflow-fernet-key
-  defaultAirflowTag: "latest"
-  images:
-    airflow:
-      repository: twibot22-airflow
-      tag: latest
-      pullPolicy: Never
-  executor: LocalExecutor
-  postgresql:
-    enabled: false
-  redis:
-    enabled: false
-  statsd:
-    enabled: false
-  triggerer:
-    enabled: false
-  data:
-    metadataConnection:
-      user: airflow
-      pass: airflow
-      protocol: postgresql
-      host: airflow-postgres
-      port: 5432
-      db: airflow
-      sslmode: disable
-  webserver:
-    defaultUser:
-      enabled: false
-  scheduler:
-    serviceAccount:
-      create: true
-      name: airflow-scheduler
-  config:
-    core:
-      load_examples: "False"
-      default_timezone: Asia/Ho_Chi_Minh
-      simple_auth_manager_all_admins: "True"
-  env:
-  - name: AIRFLOW_CONN_SPARK_K8S
-    value: '{"conn_type": "spark", "host": "k8s://https://kubernetes.default.svc", "port": 443, "extra": {"deploy-mode": "cluster", "namespace": "bigdata"}}'
+  schedulerServiceAccount: airflow-scheduler  # must match k8s/airflow/values.yaml

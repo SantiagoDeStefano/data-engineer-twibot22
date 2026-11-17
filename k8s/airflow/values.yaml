@@ -1,0 +1,43 @@
+# Airflow: separate Helm release (its install-time hooks need a real `helm install`).
+#   helm install airflow k8s/airflow/airflow-1.18.0.tgz -n bigdata -f k8s/airflow/values.yaml
+# UI: kubectl port-forward -n bigdata svc/airflow-api-server 8081:8080
+airflowVersion: "3.0.0"
+defaultAirflowTag: "latest"
+images:
+  airflow:
+    repository: twibot22-airflow
+    tag: latest
+    pullPolicy: Never
+executor: LocalExecutor
+postgresql:
+  enabled: false
+redis:
+  enabled: false
+statsd:
+  enabled: false
+triggerer:
+  enabled: false
+data:
+  metadataConnection:
+    user: airflow
+    pass: airflow
+    protocol: postgresql
+    host: airflow-postgres
+    port: 5432
+    db: airflow
+    sslmode: disable
+webserver:
+  defaultUser:
+    enabled: false
+scheduler:
+  serviceAccount:
+    create: true
+    name: airflow-scheduler
+config:
+  core:
+    load_examples: "False"
+    default_timezone: Asia/Ho_Chi_Minh
+    simple_auth_manager_all_admins: "True"
+env:
+- name: AIRFLOW_CONN_SPARK_K8S
+  value: '{"conn_type": "spark", "host": "k8s://https://kubernetes.default.svc", "port": 443, "extra": {"deploy-mode": "cluster", "namespace": "bigdata"}}'
