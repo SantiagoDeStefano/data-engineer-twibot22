@@ -56,10 +56,12 @@ airflowDb:
   namespace: bigdata
   image: postgres:16
   storage: 5Gi
+  fernetKey: "sdLVyk6ULQQTjnhOG4kzE14IY5JCdKpSdqVGFqy1PU8="  # dev only
 
 # Official apache-airflow chart (subchart). UI: kubectl port-forward -n bigdata svc/<release>-api-server 8081:8080
 airflow:
   airflowVersion: "3.0.0"
+  fernetKeySecretName: airflow-fernet-key
   defaultAirflowTag: "latest"
   images:
     airflow:

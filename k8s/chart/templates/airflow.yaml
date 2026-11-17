@@ -80,3 +80,13 @@ roleRef:
   kind: ClusterRole
   name: edit
   apiGroup: rbac.authorization.k8s.io
+---
+# The subchart creates its fernet-key secret only on `helm install` (pre-install hook);
+# Airflow was added to an existing release via `helm upgrade`, so we own the secret instead.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .Values.airflow.fernetKeySecretName }}
+  namespace: {{ .Values.airflowDb.namespace }}
+stringData:
+  fernet-key: {{ .Values.airflowDb.fernetKey | quote }}
