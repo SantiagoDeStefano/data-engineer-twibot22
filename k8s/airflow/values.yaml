@@ -27,8 +27,10 @@ data:
     db: airflow
     sslmode: disable
 webserver:
-  defaultUser:
-    enabled: false
+  defaultUser:  # chart uses FAB auth: creates admin/admin on install
+    enabled: true
+    username: admin
+    password: admin
 scheduler:
   serviceAccount:
     create: true
@@ -37,7 +39,6 @@ config:
   core:
     load_examples: "False"
     default_timezone: Asia/Ho_Chi_Minh
-    simple_auth_manager_all_admins: "True"
 env:
 - name: AIRFLOW_CONN_SPARK_K8S
   value: '{"conn_type": "spark", "host": "k8s://https://kubernetes.default.svc", "port": 443, "extra": {"deploy-mode": "cluster", "namespace": "bigdata"}}'
