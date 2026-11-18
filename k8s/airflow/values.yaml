@@ -27,10 +27,10 @@ data:
     db: airflow
     sslmode: disable
 webserver:
-  defaultUser:  # chart uses FAB auth: creates admin/admin on install
+  defaultUser:  # chart uses FAB auth: creates admin/admin123 on install
     enabled: true
     username: admin
-    password: admin
+    password: admin123
 scheduler:
   serviceAccount:
     create: true
