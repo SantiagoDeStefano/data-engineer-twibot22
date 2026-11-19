@@ -232,3 +232,7 @@ airflow/config/simple_auth_manager_passwords.json.generated
 
 # Local configuration
 .vscode/
+
+# Local tensor cache (training/)
+processed_data/
+training/processed_data/
