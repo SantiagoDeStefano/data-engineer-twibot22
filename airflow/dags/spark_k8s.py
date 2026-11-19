@@ -1,4 +1,6 @@
 """Shared SparkSubmitOperator factory: runs a job from the spark-jobs image as driver/executor pods on K8s."""
+from datetime import timedelta
+
 from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
 
 NAMESPACE = "bigdata"
@@ -38,5 +40,6 @@ def create_task(layer: str, name: str) -> SparkSubmitOperator:
     executor_memory="1g",
     driver_memory="1g",
     conf=SPARK_CONF,
-    retries=0,
+    retries=2,  # jobs overwrite their output, so a retry is safe
+    retry_delay=timedelta(minutes=1),
   )
