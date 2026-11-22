@@ -1,4 +1,7 @@
 from airflow.sdk import dag
+from airflow.providers.standard.operators.trigger_dagrun import (
+  TriggerDagRunOperator,
+)
 from pendulum import datetime
 
 from spark_k8s import create_task
@@ -19,6 +22,13 @@ def gold_pipeline():
   edge = create_task("gold", "edge")
   validate = create_task("gold", "validate")
 
-  user >> text >> edge >> validate 
+  trigger_to_pt = TriggerDagRunOperator(
+    task_id="trigger_to_pt_pipeline",
+    trigger_dag_id="twibot22_to_pt_pipeline",
+    wait_for_completion=False,
+    retries=0,
+  )
+
+  user >> text >> edge >> validate >> trigger_to_pt
 
 gold_pipeline()

@@ -5,16 +5,25 @@ from config.spark_config import GOLD, SILVER
 
 
 def read_edges(spark: SparkSession) -> DataFrame:
-  return spark.read.format("delta").load(f"{SILVER}/edge")
+  return (
+    spark.read
+    .format("delta")
+    .load(f"{SILVER}/edge")
+  )
 
 
 def read_users(spark: SparkSession) -> DataFrame:
-  return spark.read.format("delta").load(f"{SILVER}/user")
+  return (
+    spark.read
+    .format("delta")
+    .load(f"{SILVER}/user")
+  )
 
 
 def transformation_edges(edges: DataFrame, users: DataFrame) -> DataFrame:
   """Keep edges whose both ends are crawled users; etype 0=followers, 1=following (as to_pt.py)."""
   ids = users.select("id")
+  
   return (
     edges
     .join(ids.withColumnRenamed("id", "source_id"), "source_id", "left_semi")
