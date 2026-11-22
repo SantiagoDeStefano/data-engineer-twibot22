@@ -40,5 +40,7 @@ config:
     load_examples: "False"
     default_timezone: Asia/Ho_Chi_Minh
 env:
+- name: PYTHONPATH  # DAGs import the shared helper spark_k8s.py
+  value: /opt/airflow/dags
 - name: AIRFLOW_CONN_SPARK_K8S
   value: '{"conn_type": "spark", "host": "k8s://https://kubernetes.default.svc", "port": 443, "extra": {"deploy-mode": "cluster", "namespace": "bigdata"}}'
