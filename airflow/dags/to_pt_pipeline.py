@@ -1,7 +1,7 @@
 from airflow.sdk import dag
 from pendulum import datetime
 
-from spark_submit_config import create_spark_task
+from spark_k8s import create_task
 
 
 @dag(
@@ -15,6 +15,7 @@ from spark_submit_config import create_spark_task
   tags=["crawled", "gold", "pytorch"],
 )
 def to_pt_pipeline():
-  convert_to_pt = create_spark_task("gold", "to_pt")
+  # python3 (3.8): the only interpreter in spark-jobs with torch/numpy/pandas
+  create_task("gold", "to_pt", python="python3")
 
 to_pt_pipeline()

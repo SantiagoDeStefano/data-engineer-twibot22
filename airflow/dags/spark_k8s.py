@@ -24,8 +24,9 @@ SPARK_CONF = {
 }
 
 
-def create_task(layer: str, name: str) -> SparkSubmitOperator:
-  """layer: bronze|silver|gold; name: a job name or "validate"."""
+def create_task(layer: str, name: str, python: str = PYTHON) -> SparkSubmitOperator:
+  """layer: bronze|silver|gold; name: a job name or "validate".
+  python: interpreter for driver/executors. python3 (3.8) has torch/numpy/pandas; python3.12 has none."""
   is_validation = name == "validate"
   task_id = f"validate_{layer}" if is_validation else f"{layer}_{name}_job"
   application = f"validate_{layer}_job.py" if is_validation else f"{layer}_{name}_job.py"
@@ -39,7 +40,13 @@ def create_task(layer: str, name: str) -> SparkSubmitOperator:
     executor_cores=1,
     executor_memory="1g",
     driver_memory="1g",
-    conf=SPARK_CONF,
+    conf={
+      **SPARK_CONF,
+      "spark.pyspark.python": python,
+      "spark.pyspark.driver.python": python,
+      "spark.kubernetes.driverEnv.PYSPARK_PYTHON": python,
+      "spark.executorEnv.PYSPARK_PYTHON": python,
+    },
     retries=2,  # jobs overwrite their output, so a retry is safe
     retry_delay=timedelta(minutes=1),
   )
