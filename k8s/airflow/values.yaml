@@ -2,6 +2,9 @@
 #   helm install airflow k8s/airflow/airflow-1.18.0.tgz -n bigdata -f k8s/airflow/values.yaml
 # UI: kubectl port-forward -n bigdata svc/airflow-api-server 8081:8080
 airflowVersion: "3.0.6"
+# Static keys (dev only): random ones are regenerated on every helm upgrade, which logs everyone out (401).
+apiSecretKey: "a480a480a80725c856a545fd80c83e81"
+jwtSecret: "195f94db206438292127f88408412c5b"
 defaultAirflowTag: "latest"
 images:
   airflow:
