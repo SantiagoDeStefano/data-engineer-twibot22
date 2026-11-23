@@ -6,24 +6,13 @@ set -euo pipefail
 source "$(dirname "$0")/env.sh"
 BUCKETS=${BUCKETS:-crawled mlflow}
 
-MC=$HOME/.local/bin/mc
-if [ ! -x "$MC" ]; then
-  mkdir -p "$(dirname "$MC")"
-  curl -fsSL https://dl.min.io/client/mc/release/linux-amd64/mc -o "$MC" && chmod +x "$MC"
-fi
-
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
 kubectl --context "$KIND_CTX" -n "$NS" port-forward svc/minio 9000:9000 >/dev/null 2>&1 &
 kubectl --context "$GKE_CTX"  -n "$NS" port-forward svc/minio 9100:9000 >/dev/null 2>&1 &
 sleep 5
-"$MC" alias set kind http://localhost:9000 admin admin123 >/dev/null
-"$MC" alias set gke  http://localhost:9100 admin admin123 >/dev/null
 
-for b in $BUCKETS; do
-  title "MinIO bucket $b: Kind -> GKE"
-  "$MC" mb --ignore-existing "gke/$b"
-  "$MC" mirror --overwrite "kind/$b" "gke/$b"
-done
+title "MinIO buckets Kind -> GKE: $BUCKETS"
+${PYTHON:-python} "$(dirname "$0")/copy_buckets.py" http://localhost:9000 http://localhost:9100 $BUCKETS
 
 title "MLflow database (model registry)"
 TMP=$(mktemp -d)
