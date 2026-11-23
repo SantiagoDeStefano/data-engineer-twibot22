@@ -144,7 +144,9 @@ def validate_edges(spark: SparkSession) -> None:
   )
 
   # Build expected Gold output using the existing transformation
-  expected_edges = transformation_edges(silver_edges, silver_users)
+  # localCheckpoint materializes the result: exceptAll on the raw plan hits a Spark optimizer bug
+  # (dropDuplicates(subset) + exceptAll -> "Couldn't find etype#..." IllegalStateException).
+  expected_edges = transformation_edges(silver_edges, silver_users).localCheckpoint()
 
   if signature(gold) != signature(expected_edges):
     raise ValueError("edge schema mismatch")
