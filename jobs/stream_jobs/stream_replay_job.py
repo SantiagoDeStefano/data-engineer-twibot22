@@ -1,18 +1,18 @@
 import os
 
 from config.spark_config import create_spark
-from stream.replay import read_tweets, replay, to_batches
+from stream.replay import replay
 
-BATCH_SIZE = int(os.environ.get("REPLAY_BATCH_SIZE", "200"))
-INTERVAL_S = float(os.environ.get("REPLAY_INTERVAL_S", "5"))
+USERS_PER_BATCH = int(os.environ.get("REPLAY_USERS_PER_BATCH", "25"))
+INTERVAL_S = float(os.environ.get("REPLAY_INTERVAL_S", "2"))
 
 def main():
   spark = create_spark("stream_replay_job")
 
   try:
-    n = replay(to_batches(read_tweets(spark), BATCH_SIZE), INTERVAL_S)
+    run_id = replay(spark, USERS_PER_BATCH, INTERVAL_S)
 
-    print(f"Stream replay job completed successfully: {n} batches.")
+    print(f"Stream replay job completed successfully: run {run_id}.")
 
   finally:
     spark.stop()
