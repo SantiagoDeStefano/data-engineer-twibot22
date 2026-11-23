@@ -42,7 +42,7 @@ def read_topic(spark: SparkSession, name: str, schema: StructType) -> DataFrame:
     .option("kafka.bootstrap.servers", KAFKA_BOOTSTRAP)
     .option("subscribe", name)
     .option("startingOffsets", "earliest")
-    .option("maxOffsetsPerTrigger", 2000)  # small micro-batches, visible in the logs/UI
+    .option("maxOffsetsPerTrigger", 500)  # small micro-batches, visible in the logs/UI
     .load()
     .select(
       F.col("key").cast("string").alias("msg_id"),
