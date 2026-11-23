@@ -34,6 +34,9 @@ webserver:
     enabled: true
     username: admin
     password: admin123
+workers:
+  persistence:
+    size: 10Gi  # scheduler log disk (LocalExecutor); default 100Gi breaks the free-trial SSD quota on GKE
 scheduler:
   serviceAccount:
     create: true
