@@ -61,3 +61,4 @@ airflowDb:
 kafka:
   namespace: bigdata
   image: apache/kafka:3.8.0
+  uiImage: ghcr.io/kafbat/kafka-ui:v1.0.0
