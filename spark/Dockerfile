@@ -26,7 +26,7 @@ RUN python3 --version && \
     pip install --no-cache-dir numpy==1.24.4 pandas==2.0.3 pyarrow==16.1.0 && \
     pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 
-# TwiBot-22 jobs (to_delta.py, to_pt.py, modules/) + crawled medallion code (config/, bronze/, silver/, gold/)
+# TwiBot-22 jobs (to_delta.py, twibot22_to_pt.py, modules/) + crawled medallion code (config/, bronze/, silver/, gold/)
 COPY spark/ /opt/spark/work-dir/
 COPY jobs/ /opt/spark/work-dir/jobs/
 ENV PYTHONPATH=/opt/spark/work-dir

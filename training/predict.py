@@ -1,13 +1,15 @@
-"""Batch inference: score crawled users with the registered BotRGCN, write gold-delta/predictions.
+"""Batch inference: BotRGCN (trained on TwiBot-22) scores the crawled users, writes gold-delta/predictions.
 
-Reads the crawled Gold layer (user_features, user_text, edge), builds the same 4 inputs as
-to_pt.py + embed.py (RoBERTa des/tweets, z-scored num props, cat props, followers/following graph),
-loads `botrgcn` from the MLflow registry and writes id, username, bot_probability, prediction.
+Inputs come from the crawled Gold layer built by the Airflow to_pt pipeline:
+  gold-delta/pt/{edge_index,edge_type,num_properties_tensor,cat_properties_tensor}.pt
+  gold-delta/user_text_indexed (idx, id, description, tweets) -> RoBERTa des/tweet embeddings (embed.py logic)
+  gold-delta/user_features     (id, username)
 
 Run locally (GPU) with MinIO on :9000 and MLflow on :5000 port-forwarded:
     python predict.py            # latest registered version
     python predict.py 3          # a specific version
 """
+import io
 import os
 import sys
 
@@ -20,26 +22,19 @@ import torch
 from deltalake import DeltaTable, write_deltalake
 
 import embed
-from embed import MAX_TWEETS_PER_USER, embed_texts, minio_storage_options
+from embed import MAX_TWEETS_PER_USER, embed_texts, load_user_text, minio_storage_options
 
-GOLD = 's3://gold-delta'
+BUCKET = 'gold-delta'
+GOLD = f's3://{BUCKET}'
 OUT_URI = f'{GOLD}/predictions'
 MLFLOW_TRACKING_URI = os.environ.get('MLFLOW_TRACKING_URI', 'http://localhost:5000')
 MODEL_NAME = 'botrgcn'
-NUM_COLS = ['followers', 'active_days', 'screen_name_length', 'following', 'tweets']  # to_pt.py order
-CAT_COLS = ['protected', 'verified', 'default_profile_image']
+TENSORS = ['edge_index', 'edge_type', 'num_properties_tensor', 'cat_properties_tensor']
 
 
-def normalize_column(a):
-    """Same z-score as to_pt.py / preprocess_1 (over the scored population)."""
-    arr = np.asarray(a, dtype=np.float32)
-    std = arr.std() if arr.size else 0.0
-    arr = (arr - arr.mean()) / std if std > 0 else np.zeros_like(arr)
-    return np.nan_to_num(arr).reshape(-1, 1)
-
-
-def read(name, opts, columns=None):
-    return DeltaTable(f'{GOLD}/{name}', storage_options=opts).to_pandas(columns=columns)
+def load_tensor(s3, name):
+    body = s3.get_object(Bucket=BUCKET, Key=f'pt/{name}.pt')['Body'].read()
+    return torch.load(io.BytesIO(body))
 
 
 def embed_descriptions(texts):
@@ -53,7 +48,7 @@ def embed_descriptions(texts):
 def embed_tweets(per_user):
     users, texts = [], []
     for i, tweets in enumerate(per_user):
-        for t in list(tweets)[:MAX_TWEETS_PER_USER]:
+        for t in (tweets or [])[:MAX_TWEETS_PER_USER]:
             if isinstance(t, str) and t:
                 users.append(i)
                 texts.append(t)
@@ -72,37 +67,40 @@ def main():
     version = sys.argv[1] if len(sys.argv) > 1 else 'latest'
     opts = minio_storage_options()
 
-    users = read('user_features', opts).sort_values('id').reset_index(drop=True)
-    idx = {uid: i for i, uid in enumerate(users['id'])}
-    text = read('user_text', opts).set_index('id').reindex(users['id'])
-    edges = read('edge', opts, ['source_id', 'target_id', 'etype'])
-    edges = edges[edges['source_id'].isin(idx) & edges['target_id'].isin(idx)]
-    print(f'{len(users)} users, {len(edges)} edges')
+    import boto3
+    s3 = boto3.client('s3', endpoint_url=embed.MINIO_ENDPOINT, aws_access_key_id=embed.MINIO_ACCESS_KEY,
+                      aws_secret_access_key=embed.MINIO_SECRET_KEY, region_name='us-east-1')
+    t = {name: load_tensor(s3, name) for name in TENSORS}
 
-    num = torch.from_numpy(np.concatenate(
-        [normalize_column(users[c].fillna(0).to_numpy(np.float64)) for c in NUM_COLS], axis=1))
-    cat = torch.from_numpy(users[CAT_COLS].fillna(0).to_numpy(np.float32))
-    edge_index = torch.tensor(
-        [edges['source_id'].map(idx).to_numpy(), edges['target_id'].map(idx).to_numpy()], dtype=torch.long)
-    edge_type = torch.tensor(edges['etype'].to_numpy(), dtype=torch.long)
+    # Rows are tensor idx: descriptions/tweets come back already ordered by idx.
+    descriptions, tweets = load_user_text(uri=f'{GOLD}/user_text_indexed', storage_options=opts)
+    ids = (DeltaTable(f'{GOLD}/user_text_indexed', storage_options=opts)
+           .to_pandas(columns=['idx', 'id']).sort_values('idx')['id'].to_numpy())
+    n = len(ids)
+    if t['num_properties_tensor'].shape[0] != n:
+        raise ValueError(f'pt has {t["num_properties_tensor"].shape[0]} users, user_text_indexed has {n}')
+    print(f'{n} users, {t["edge_index"].shape[1]} edges')
 
     embed.tokenizer = embed.AutoTokenizer.from_pretrained('roberta-base')
     embed.model = embed.AutoModel.from_pretrained('roberta-base').to(embed.DEVICE).eval()
-    des = embed_descriptions(text['description'].tolist())
-    tweets = embed_tweets([t if t is not None else [] for t in text['tweets'].tolist()])
+    des = embed_descriptions(descriptions)
+    tw = embed_tweets(tweets)
 
     mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
     model_uri = f'models:/{MODEL_NAME}/{version}'
-    model = mlflow.pytorch.load_model(model_uri, map_location=embed.DEVICE).eval()
     dev = embed.DEVICE
+    model = mlflow.pytorch.load_model(model_uri, map_location=dev).eval()
     with torch.no_grad():
-        logits, _ = model(des.to(dev), tweets.to(dev), num.to(dev), cat.to(dev),
-                          edge_index.to(dev), edge_type.to(dev))
+        logits, _ = model(des.to(dev), tw.to(dev),
+                          t['num_properties_tensor'].float().to(dev), t['cat_properties_tensor'].float().to(dev),
+                          t['edge_index'].long().to(dev), t['edge_type'].long().to(dev))
     prob = torch.softmax(logits, dim=1)[:, 1].cpu().numpy()
 
+    usernames = (DeltaTable(f'{GOLD}/user_features', storage_options=opts)
+                 .to_pandas(columns=['id', 'username']).set_index('id')['username'])
     out = pd.DataFrame({
-        'id': users['id'],
-        'username': users['username'],
+        'id': ids,
+        'username': usernames.reindex(ids).to_numpy(),
         'bot_probability': prob.astype(np.float64),
         'prediction': np.where(prob >= 0.5, 'bot', 'human'),
         'model_uri': model_uri,
