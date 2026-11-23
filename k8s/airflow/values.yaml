@@ -39,6 +39,8 @@ scheduler:
     create: true
     name: airflow-scheduler
 config:
+  api_auth:
+    jwt_leeway: "60"  # tolerate WSL2 clock drift between pods ("token is not yet valid (iat)")
   core:
     load_examples: "False"
     default_timezone: Asia/Ho_Chi_Minh
