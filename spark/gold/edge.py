@@ -28,13 +28,14 @@ def transformation_edges(edges: DataFrame, users: DataFrame) -> DataFrame:
     edges
     .join(ids.withColumnRenamed("id", "source_id"), "source_id", "left_semi")
     .join(ids.withColumnRenamed("id", "target_id"), "target_id", "left_semi")
+    .dropDuplicates(["source_id", "target_id", "relation"])
     .select(
       "source_id",
       "target_id",
       "relation",
-      F.when(F.col("relation") == "followers", 0).otherwise(1).alias("etype"),
+      F.when(
+        F.col("relation") == "followers", 0).otherwise(1).alias("etype"),
     )
-    .dropDuplicates(["source_id", "target_id", "relation"])
   )
 
 
