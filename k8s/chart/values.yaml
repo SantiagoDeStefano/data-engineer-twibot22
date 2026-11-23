@@ -14,6 +14,8 @@ mlflow:
 
 spark:
   namespace: bigdata
+  image: spark-jobs:latest   # Kind: loaded with `kind load`; GKE: Artifact Registry path
+  pullPolicy: Never
   webhook: true
   jobs:
     bronzeToSilver:

@@ -1,17 +1,20 @@
 """Shared SparkSubmitOperator factory: runs a job from the spark-jobs image as driver/executor pods on K8s."""
+import os
 from datetime import timedelta
 
 from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
 
 NAMESPACE = "bigdata"
-IMAGE = "spark-jobs:latest"
+# Kind defaults; on GKE the Airflow chart sets these env vars to the Artifact Registry image.
+IMAGE = os.environ.get("SPARK_IMAGE", "spark-jobs:latest")
+PULL_POLICY = os.environ.get("SPARK_PULL_POLICY", "Never")
 JOBS_PATH = "local:///opt/spark/work-dir/jobs"
 PYTHON = "python3.12"
 
 SPARK_CONF = {
   "spark.kubernetes.namespace": NAMESPACE,
   "spark.kubernetes.container.image": IMAGE,
-  "spark.kubernetes.container.image.pullPolicy": "Never",
+  "spark.kubernetes.container.image.pullPolicy": PULL_POLICY,
   "spark.kubernetes.authenticate.driver.serviceAccountName": "spark",
   "spark.executor.instances": "1",
   "spark.pyspark.python": PYTHON,

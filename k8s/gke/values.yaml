@@ -1,0 +1,6 @@
+# GKE overrides for the umbrella chart (on top of k8s/chart/values.yaml).
+# Image paths are passed by scripts/gke/3_deploy.sh (--set), since they contain the project ID.
+minio:
+  storage: 300Gi        # GKE default StorageClass standard-rwo = pd-balanced (SSD-backed)
+spark:
+  pullPolicy: Always    # :latest from Artifact Registry

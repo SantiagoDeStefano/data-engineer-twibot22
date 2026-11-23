@@ -17,6 +17,6 @@ spec:
       serviceAccountName: spark
       containers:
       - name: submitter
-        image: spark-jobs:latest
-        imagePullPolicy: Never
+        image: {{ .Values.spark.image }}
+        imagePullPolicy: {{ .Values.spark.pullPolicy }}
         command: ["sleep", "infinity"]
