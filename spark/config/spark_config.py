@@ -24,3 +24,6 @@ def create_spark(app_name: str = "twibot22") -> SparkSession:
     .config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
     .getOrCreate()
   )
+
+KAFKA_BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka.bigdata.svc:9092")
+TWEET_TOPIC = "tweets"

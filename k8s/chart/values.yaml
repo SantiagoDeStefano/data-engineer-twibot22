@@ -57,3 +57,7 @@ airflowDb:
   image: postgres:16
   storage: 5Gi
   schedulerServiceAccount: airflow-scheduler  # must match k8s/airflow/values.yaml
+
+kafka:
+  namespace: bigdata
+  image: apache/kafka:3.8.0

@@ -26,6 +26,13 @@ RUN python3 --version && \
     pip install --no-cache-dir numpy==1.24.4 pandas==2.0.3 pyarrow==16.1.0 && \
     pip install --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 
+# Kafka source/sink for Structured Streaming (versions match Spark 3.5.3)
+RUN cd /opt/spark/jars && \
+    curl -fSLO https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.3/spark-sql-kafka-0-10_2.12-3.5.3.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.3/spark-token-provider-kafka-0-10_2.12-3.5.3.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar && \
+    curl -fSLO https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar
+
 # TwiBot-22 jobs (to_delta.py, twibot22_to_pt.py, modules/) + crawled medallion code (config/, bronze/, silver/, gold/)
 COPY spark/ /opt/spark/work-dir/
 COPY jobs/ /opt/spark/work-dir/jobs/
