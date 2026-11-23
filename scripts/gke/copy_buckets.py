@@ -2,6 +2,7 @@
 
 Streams each object (multipart for big ones) and skips objects already copied with the same size.
     python copy_buckets.py http://localhost:9000 http://localhost:9100 crawled mlflow
+    python copy_buckets.py http://localhost:9000 http://localhost:9100 all     # every source bucket
 """
 import sys
 
@@ -19,6 +20,9 @@ def client(endpoint):
 def main():
     src_url, dst_url, *buckets = sys.argv[1:]
     src, dst = client(src_url), client(dst_url)
+    if buckets == ['all']:
+        buckets = [b['Name'] for b in src.list_buckets()['Buckets']]
+        print(f'all buckets: {buckets}')
     existing = {b['Name'] for b in dst.list_buckets()['Buckets']}
     cfg = TransferConfig(multipart_threshold=64 << 20, multipart_chunksize=64 << 20)
 

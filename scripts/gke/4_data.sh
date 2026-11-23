@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy data from the local Kind MinIO to GKE MinIO, plus the MLflow database (so the registered
 # botrgcn model comes along). Both clusters must be up. Default buckets: crawled (pipeline input)
-# and mlflow (model files). Add more: BUCKETS="crawled mlflow gold" ./scripts/gke/4_data.sh
+# and mlflow (model files). Everything (same as local): BUCKETS=all ./scripts/gke/4_data.sh
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 BUCKETS=${BUCKETS:-crawled mlflow}
