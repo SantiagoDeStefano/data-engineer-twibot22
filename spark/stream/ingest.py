@@ -56,6 +56,9 @@ def read_topic(spark: SparkSession, name: str, schema: StructType) -> DataFrame:
 def ingest(spark: SparkSession) -> dict[str, int]:
   run_id = current_run_id(spark)
   reset_bronze(spark, run_id)
+  # dropDuplicates keeps streaming state, stored per shuffle partition and saved to MinIO every
+  # micro-batch; the default 200 partitions makes each batch write 200 state files per query.
+  spark.conf.set("spark.sql.shuffle.partitions", "4")
 
   queries = []
   for name, (table, schema) in TABLES.items():
