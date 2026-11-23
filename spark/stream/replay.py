@@ -27,10 +27,12 @@ def new_run_id(spark: SparkSession) -> str:
   return run_id
 
 
-def as_messages(df: DataFrame, key: str) -> DataFrame:
+def as_messages(df: DataFrame) -> DataFrame:
+  """key = a unique message id. Spark's Kafka sink is at-least-once (a retried task re-sends
+  its rows), so the consumer drops repeated keys to land each source row exactly once."""
   return df.select(
     "batch",
-    F.col(key).cast("string").alias("key"),
+    F.monotonically_increasing_id().cast("string").alias("key"),
     F.to_json(F.struct(*[F.col(c) for c in df.columns if c != "batch"])).alias("value"),
   )
 
@@ -49,15 +51,16 @@ def plan_batches(spark: SparkSession, users_per_batch: int) -> dict[str, DataFra
               .withColumn("batch", F.coalesce("batch", F.lit(last))))
 
   return {
-    "users": as_messages(users.join(batch_of, "id"), "id").cache(),
-    "tweets": as_messages(attach(read_tweets(spark), "user_id"), "user_id").cache(),
-    "edges": as_messages(attach(read_edges(spark), "source_id"), "source_id").cache(),
+    "users": as_messages(users.join(batch_of, "id")),
+    "tweets": as_messages(attach(read_tweets(spark), "user_id")),
+    "edges": as_messages(attach(read_edges(spark), "source_id")),
   }
 
 
 def replay(spark: SparkSession, users_per_batch: int, interval_s: float) -> str:
   run_id = new_run_id(spark)
-  messages = plan_batches(spark, users_per_batch)
+  # Materialize once (localCheckpoint) so message ids stay fixed across the per-batch writes.
+  messages = {k: v.localCheckpoint() for k, v in plan_batches(spark, users_per_batch).items()}
   n_batches = int(messages["users"].agg(F.max("batch")).first()[0]) + 1
 
   for b in range(n_batches):

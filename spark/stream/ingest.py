@@ -44,7 +44,11 @@ def read_topic(spark: SparkSession, name: str, schema: StructType) -> DataFrame:
     .option("startingOffsets", "earliest")
     .option("maxOffsetsPerTrigger", 2000)  # small micro-batches, visible in the logs/UI
     .load()
-    .select(F.from_json(F.col("value").cast("string"), schema).alias("r"))
+    .select(
+      F.col("key").cast("string").alias("msg_id"),
+      F.from_json(F.col("value").cast("string"), schema).alias("r"),
+    )
+    .dropDuplicates(["msg_id"])  # undo the Kafka sink's at-least-once re-sends
     .select("r.*")
   )
 
