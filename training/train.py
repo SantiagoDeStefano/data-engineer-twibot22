@@ -47,10 +47,17 @@ def s3_client():
 
 
 def download_tensors(s3):
-    """Sync gold/pt/ into ROOT, re-downloading any file whose ETag changed; returns name -> ETag."""
+    """Sync gold/pt/ into ROOT, re-downloading any file whose ETag changed; returns name -> ETag.
+    OFFLINE=1 skips MinIO and uses the local copies (demo / no network)."""
     os.makedirs(ROOT, exist_ok=True)
     etag_file = f'{ROOT}/.etags.json'
     local_etags = json.load(open(etag_file)) if os.path.exists(etag_file) else {}
+    if os.environ.get('OFFLINE') == '1':
+        missing = [n for n in TENSORS if not os.path.exists(f'{ROOT}/{n}')]
+        if missing:
+            raise FileNotFoundError(f'OFFLINE=1 but missing in {ROOT}: {missing}')
+        print(f'OFFLINE: using local tensors in {ROOT}')
+        return {n: local_etags.get(n, 'local') for n in TENSORS}
     etags = {}
     for name in TENSORS:
         key = f'{PT_PREFIX}/{name}'
