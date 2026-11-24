@@ -6,6 +6,16 @@ set -euo pipefail
 source "$(dirname "$0")/env.sh"
 BUCKETS=${BUCKETS:-crawled mlflow}
 
+# Ports 9000/9100 must be free: a leftover port-forward there (e.g. to the wrong cluster) would make
+# the copy compare a MinIO with itself and silently skip everything.
+for port in 9000 9100; do
+  if (exec 3<>/dev/tcp/127.0.0.1/$port) 2>/dev/null; then
+    echo "Port $port is already in use (leftover port-forward / 0_forward.sh?). Stop it first:"
+    echo "  pkill -f 'kubectl port-forward'"
+    exit 1
+  fi
+done
+
 # Port-forwards drop during long transfers: keep them in reconnect loops.
 trap 'kill 0' EXIT
 ( while true; do kubectl --context "$KIND_CTX" -n "$NS" port-forward svc/minio 9000:9000 >/dev/null 2>&1; sleep 1; done ) &

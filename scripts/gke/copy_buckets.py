@@ -85,6 +85,17 @@ def copy_object(src, dst, bucket, key, size, tmpdir):
 def main():
     src_url, dst_url, *buckets = sys.argv[1:]
     src, dst = client(src_url), client(dst_url)
+    # Guard: refuse to run if both endpoints are the same MinIO (wrong port-forward / context).
+    marker = 'copy-buckets-probe'
+    probe_bucket = src.list_buckets()['Buckets'][0]['Name']
+    src.put_object(Bucket=probe_bucket, Key=marker, Body=b'src')
+    try:
+        dst.head_object(Bucket=probe_bucket, Key=marker)
+        sys.exit('Source and destination are the same MinIO. Check the port-forwards / kubectl contexts.')
+    except ClientError:
+        pass
+    finally:
+        src.delete_object(Bucket=probe_bucket, Key=marker)
     if buckets == ['all']:
         buckets = [b['Name'] for b in src.list_buckets()['Buckets']]
         print(f'all buckets: {buckets}')
