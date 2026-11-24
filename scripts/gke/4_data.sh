@@ -6,9 +6,10 @@ set -euo pipefail
 source "$(dirname "$0")/env.sh"
 BUCKETS=${BUCKETS:-crawled mlflow}
 
-trap 'kill $(jobs -p) 2>/dev/null' EXIT
-kubectl --context "$KIND_CTX" -n "$NS" port-forward svc/minio 9000:9000 >/dev/null 2>&1 &
-kubectl --context "$GKE_CTX"  -n "$NS" port-forward svc/minio 9100:9000 >/dev/null 2>&1 &
+# Port-forwards drop during long transfers: keep them in reconnect loops.
+trap 'kill 0' EXIT
+( while true; do kubectl --context "$KIND_CTX" -n "$NS" port-forward svc/minio 9000:9000 >/dev/null 2>&1; sleep 1; done ) &
+( while true; do kubectl --context "$GKE_CTX"  -n "$NS" port-forward svc/minio 9100:9000 >/dev/null 2>&1; sleep 1; done ) &
 sleep 5
 
 title "MinIO buckets Kind -> GKE: $BUCKETS"
