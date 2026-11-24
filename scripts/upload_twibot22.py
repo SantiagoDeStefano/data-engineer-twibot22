@@ -3,6 +3,8 @@ import boto3
 import ijson
 import json
 import os
+import sys
+import time
 from botocore.config import Config
 
 TWIBOT_PATH = "/mnt/d/TwiBot-22"
@@ -10,15 +12,32 @@ BUCKET = "silver"
 PREFIX = "twibot22"
 
 s3 = boto3.client("s3",
-    endpoint_url="http://localhost:9000",
+    endpoint_url=os.environ.get("MINIO_ENDPOINT", "http://localhost:9000"),
     aws_access_key_id="admin",
     aws_secret_access_key="admin123",
     config=Config(signature_version="s3v4"),
     region_name="us-east-1"  # dummy, MinIO ignores it but boto3 needs it
 )
 
+# Optional: only these files, e.g.  python upload_twibot22.py tweet_8.json
+ONLY = set(sys.argv[1:])
+
+
+def retry(fn, what):
+    for attempt in range(1, 31):
+        try:
+            return fn()
+        except Exception as e:
+            if attempt == 30:
+                raise
+            print(f"  retry {attempt}/30 {what}: {type(e).__name__}", flush=True)
+            time.sleep(10)
+
+
 # 1. Upload CSVs
 for f in ["edge.csv", "label.csv", "split.csv"]:
+    if ONLY and f not in ONLY:
+        continue
     print(f"Uploading {f}...")
     s3.upload_file(os.path.join(TWIBOT_PATH, f), BUCKET, f"{PREFIX}/{f}")
 
@@ -26,6 +45,8 @@ for f in ["edge.csv", "label.csv", "split.csv"]:
 jsons = ["user.json"] + [f"tweet_{i}.json" for i in range(9)]
 
 for f in jsons:
+    if ONLY and f not in ONLY:
+        continue
     out_key = f"{PREFIX}/{f.replace('.json', '.jsonl')}"
     print(f"Converting {f} → {out_key}...")
 
@@ -45,11 +66,11 @@ for f in jsons:
 
             if buffer_size >= PART_SIZE:
                 body = b"".join(buffer)
-                resp = s3.upload_part(
+                resp = retry(lambda: s3.upload_part(
                     Bucket=BUCKET, Key=out_key,
                     UploadId=upload_id, PartNumber=part_num,
                     Body=body
-                )
+                ), f"part {part_num}")
                 parts.append({"ETag": resp["ETag"], "PartNumber": part_num})
                 print(f"  Part {part_num} ({buffer_size // 1024 // 1024}MB)")
                 part_num += 1
@@ -59,11 +80,11 @@ for f in jsons:
     # flush remaining
     if buffer:
         body = b"".join(buffer)
-        resp = s3.upload_part(
+        resp = retry(lambda: s3.upload_part(
             Bucket=BUCKET, Key=out_key,
             UploadId=upload_id, PartNumber=part_num,
             Body=body
-        )
+        ), f"part {part_num}")
         parts.append({"ETag": resp["ETag"], "PartNumber": part_num})
 
     s3.complete_multipart_upload(
