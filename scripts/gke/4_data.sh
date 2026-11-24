@@ -27,8 +27,8 @@ ${PYTHON:-python} "$(dirname "$0")/copy_buckets.py" http://localhost:9000 http:/
 
 title "MLflow database (model registry)"
 TMP=$(mktemp -d)
-KIND_POD=$(kubectl --context "$KIND_CTX" -n "$NS" get pod -l app=mlflow -o name | head -1 | cut -d/ -f2)
-GKE_POD=$(kubectl --context "$GKE_CTX" -n "$NS" get pod -l app=mlflow -o name | head -1 | cut -d/ -f2)
+KIND_POD=$(kubectl --context "$KIND_CTX" -n "$NS" get pod -l app=mlflow --field-selector=status.phase=Running -o name | head -1 | cut -d/ -f2)
+GKE_POD=$(kubectl --context "$GKE_CTX" -n "$NS" get pod -l app=mlflow --field-selector=status.phase=Running -o name | head -1 | cut -d/ -f2)
 kubectl --context "$KIND_CTX" -n "$NS" cp "$KIND_POD:/mlflow/mlflow.db" "$TMP/mlflow.db"
 kubectl --context "$GKE_CTX"  -n "$NS" cp "$TMP/mlflow.db" "$GKE_POD:/mlflow/mlflow.db"
 kubectl --context "$GKE_CTX"  -n "$NS" rollout restart deploy/mlflow

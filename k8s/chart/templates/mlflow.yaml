@@ -18,6 +18,8 @@ metadata:
   namespace: {{ .Values.mlflow.namespace }}
 spec:
   replicas: 1
+  strategy:
+    type: Recreate  # RWO PVC: the new pod cannot attach while the old one holds it
   selector:
     matchLabels:
       app: mlflow
