@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.metrics import (accuracy_score, average_precision_score, f1_score, precision_recall_curve,
-                             precision_score, recall_score, roc_auc_score)
+                             precision_score, recall_score, roc_auc_score, roc_curve)
 
 from model import BotRGCN
 
@@ -42,7 +42,8 @@ def main():
     y = load('label.pt')[test_idx].cpu().numpy()
 
     rows = []
-    plt.figure(figsize=(6, 5))
+    fig_pr, ax_pr = plt.subplots(figsize=(6, 5))
+    fig_roc, ax_roc = plt.subplots(figsize=(6, 5))
     for path in ckpts:
         seed = re.search(r'_(\d+)\.pt$', path).group(1)
         state = torch.load(path, map_location=device)
@@ -68,7 +69,9 @@ def main():
             'pr_auc': average_precision_score(y, prob),
         })
         p, r, _ = precision_recall_curve(y, prob)
-        plt.plot(r, p, label=f'seed {seed} (AP={rows[-1]["pr_auc"]:.3f})')
+        ax_pr.plot(r, p, label=f'seed {seed} (AP={rows[-1]["pr_auc"]:.3f})')
+        fpr, tpr, _ = roc_curve(y, prob)
+        ax_roc.plot(fpr, tpr, label=f'seed {seed} (AUC={rows[-1]["roc_auc"]:.3f})')
         print(f'seed {seed} done (embedding_dimension={dim})')
 
     df = pd.DataFrame(rows).set_index('seed')
@@ -80,14 +83,20 @@ def main():
     df.to_csv(f'{tag}eval_per_seed.csv')
     summary.to_csv(f'{tag}eval_summary.csv')
 
-    plt.axhline(y.mean(), ls='--', c='gray', label=f'random (bot rate {y.mean():.3f})')
-    plt.xlabel('Recall (bot)')
-    plt.ylabel('Precision (bot)')
-    plt.title('BotRGCN precision-recall curve, TwiBot-22 test split')
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(f'{tag}pr_curve.png', dpi=200)
-    print(f'\nwrote {tag}eval_per_seed.csv, {tag}eval_summary.csv, {tag}pr_curve.png')
+    ax_pr.axhline(y.mean(), ls='--', c='gray', label=f'random (bot rate {y.mean():.3f})')
+    ax_pr.set(xlabel='Recall (bot)', ylabel='Precision (bot)',
+              title='BotRGCN precision-recall curve, TwiBot-22 test split')
+    ax_pr.legend()
+    fig_pr.tight_layout()
+    fig_pr.savefig(f'{tag}pr_curve.png', dpi=200)
+
+    ax_roc.plot([0, 1], [0, 1], ls='--', c='gray', label='random (AUC=0.5)')
+    ax_roc.set(xlabel='False positive rate', ylabel='True positive rate',
+               title='BotRGCN ROC curve, TwiBot-22 test split')
+    ax_roc.legend()
+    fig_roc.tight_layout()
+    fig_roc.savefig(f'{tag}roc_curve.png', dpi=200)
+    print(f'\nwrote {tag}eval_per_seed.csv, {tag}eval_summary.csv, {tag}pr_curve.png, {tag}roc_curve.png')
 
 
 if __name__ == '__main__':
