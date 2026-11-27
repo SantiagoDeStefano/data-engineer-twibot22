@@ -27,7 +27,8 @@ SPARK_CONF = {
 }
 
 
-def create_task(layer: str, name: str, python: str = PYTHON) -> SparkSubmitOperator:
+def create_task(layer: str, name: str, python: str = PYTHON, driver_memory: str = "1g",
+                executor_memory: str = "1g", executor_instances: int = 1) -> SparkSubmitOperator:
   """layer: bronze|silver|gold; name: a job name or "validate".
   python: interpreter for driver/executors. python3 (3.8) has torch/numpy/pandas; python3.12 has none."""
   is_validation = name == "validate"
@@ -41,10 +42,11 @@ def create_task(layer: str, name: str, python: str = PYTHON) -> SparkSubmitOpera
     name=f"twibot22-{layer}-{name}",
     deploy_mode="cluster",
     executor_cores=1,
-    executor_memory="1g",
-    driver_memory="1g",
+    executor_memory=executor_memory,
+    driver_memory=driver_memory,
     conf={
       **SPARK_CONF,
+      "spark.executor.instances": str(executor_instances),
       "spark.pyspark.python": python,
       "spark.pyspark.driver.python": python,
       "spark.kubernetes.driverEnv.PYSPARK_PYTHON": python,
