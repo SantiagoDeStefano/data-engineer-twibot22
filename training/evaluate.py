@@ -1,7 +1,8 @@
 """Evaluate saved BotRGCN checkpoints on the TwiBot-22 test split: macro/bot P, R, F1, ROC-AUC, PR-AUC
 and one PR curve per seed. Uses the local tensors that train.py downloaded (processed_data/).
 
-    python evaluate.py /mnt/d/bigdata            # every botrgcn_best_*.pt in that folder
+    python evaluate.py /mnt/d/bigdata                                  # every botrgcn_best_*.pt
+    python evaluate.py /mnt/d/bigdata 'phase6_4branch_botrgcn_best_*.pt'  # another checkpoint set
     PT_DIR=./processed_data python evaluate.py /mnt/d/bigdata
 """
 import glob
@@ -30,9 +31,10 @@ def load(name):
 
 def main():
     ckpt_dir = sys.argv[1] if len(sys.argv) > 1 else '.'
-    ckpts = sorted(glob.glob(os.path.join(ckpt_dir, 'botrgcn_best_*.pt')))
+    pattern = sys.argv[2] if len(sys.argv) > 2 else 'botrgcn_best_*.pt'
+    ckpts = sorted(glob.glob(os.path.join(ckpt_dir, pattern)))
     if not ckpts:
-        sys.exit(f'no botrgcn_best_*.pt in {ckpt_dir}')
+        sys.exit(f'no {pattern} in {ckpt_dir}')
 
     x = [load(n) for n in ['des_tensor.pt', 'tweets_tensor.pt', 'num_properties_tensor.pt',
                            'cat_properties_tensor.pt', 'edge_index.pt', 'edge_type.pt']]
@@ -42,9 +44,11 @@ def main():
     rows = []
     plt.figure(figsize=(6, 5))
     for path in ckpts:
-        seed = re.search(r'botrgcn_best_(\d+)', path).group(1)
-        model = BotRGCN(cat_prop_size=3, embedding_dimension=8).to(device)
-        model.load_state_dict(torch.load(path, map_location=device))
+        seed = re.search(r'_(\d+)\.pt$', path).group(1)
+        state = torch.load(path, map_location=device)
+        dim = state['rgcn.root'].shape[0]  # checkpoints differ in embedding size (8, 64, ...)
+        model = BotRGCN(cat_prop_size=3, embedding_dimension=dim).to(device)
+        model.load_state_dict(state)
         model.eval()
         with torch.no_grad():
             logits, _ = model(x[0], x[1], x[2].float(), x[3].float(), x[4].long(), x[5].long())
@@ -65,15 +69,16 @@ def main():
         })
         p, r, _ = precision_recall_curve(y, prob)
         plt.plot(r, p, label=f'seed {seed} (AP={rows[-1]["pr_auc"]:.3f})')
-        print(f'seed {seed} done')
+        print(f'seed {seed} done (embedding_dimension={dim})')
 
     df = pd.DataFrame(rows).set_index('seed')
     summary = pd.DataFrame({'mean': df.mean(), 'std': df.std()})
     pd.set_option('display.float_format', '{:.4f}'.format)
     print('\nPer seed:\n', df.to_string())
     print('\nMean ± std over seeds:\n', summary.to_string())
-    df.to_csv('eval_per_seed.csv')
-    summary.to_csv('eval_summary.csv')
+    tag = pattern.split('botrgcn')[0] or ''
+    df.to_csv(f'{tag}eval_per_seed.csv')
+    summary.to_csv(f'{tag}eval_summary.csv')
 
     plt.axhline(y.mean(), ls='--', c='gray', label=f'random (bot rate {y.mean():.3f})')
     plt.xlabel('Recall (bot)')
@@ -81,8 +86,8 @@ def main():
     plt.title('BotRGCN precision-recall curve, TwiBot-22 test split')
     plt.legend()
     plt.tight_layout()
-    plt.savefig('pr_curve.png', dpi=200)
-    print('\nwrote eval_per_seed.csv, eval_summary.csv, pr_curve.png')
+    plt.savefig(f'{tag}pr_curve.png', dpi=200)
+    print(f'\nwrote {tag}eval_per_seed.csv, {tag}eval_summary.csv, {tag}pr_curve.png')
 
 
 if __name__ == '__main__':
