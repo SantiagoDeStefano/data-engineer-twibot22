@@ -15,7 +15,7 @@ joins), removes duplicates and writes the 3,743,634 resulting edges to Parquet
   (`scripts/bench/resource_scaling.sh`). Adaptive query execution and broadcast joins are disabled, so
   the shuffle-partition setting is applied as given and both joins always shuffle.
 - **Metric:** job time in seconds, measured after all executors have registered, so pod start-up is
-  excluded. [TODO: number of repetitions; report the mean.]
+  excluded. Each configuration was run once.
 
 ## 5.2. Results
 
@@ -52,6 +52,7 @@ joins), removes duplicates and writes the 3,743,634 resulting edges to Parquet
   memory=8g run (REPEAT=3) and report the mean before drawing conclusions from it.]
 - **Most cost-effective setting:** 2 executors × 2 cores × 2 GB with 50 shuffle partitions. It uses
   half the memory of the baseline and is the fastest region of the table, while doubling the cores to
-  8 buys only 9%. Right-sizing the partition count gave a larger gain than any increase in hardware.
+  8 buys only 9%. Right-sizing the partition count gave a larger gain than any increase in hardware. (The two
+  improvements were measured separately; their combination was not run.)
 - **Limitation:** one run per configuration, so differences below about 10% (4 vs. 6 vs. 8 cores,
   2 GB vs. 4 GB) are within measurement noise.
