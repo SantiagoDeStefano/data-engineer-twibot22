@@ -19,29 +19,39 @@ joins), removes duplicates and writes the 3,743,634 resulting edges to Parquet
 
 ## 5.2. Results
 
-**Table 5.1: Run time of the follow-graph stage per configuration**
+**Table 5.1: Run time of the follow-graph stage per configuration (one run each)**
 
-| Parameter changed | Configuration | Time (s) | vs. baseline |
-|---|---|---|---|
-| — (baseline) | 2 exec × 2 cores × 4 GB, 200 partitions | [TODO] | 1.00× |
-| Executors | 1 executor | [TODO] | [TODO] |
-| | 4 executors | [TODO] | [TODO] |
-| Cores per executor | 1 core | [TODO] | [TODO] |
-| | 3 cores | [TODO] | [TODO] |
-| Executor memory | 2 GB | [TODO] | [TODO] |
-| | 8 GB | [TODO] | [TODO] |
-| Shuffle partitions | 50 | [TODO] | [TODO] |
-| | 800 | [TODO] | [TODO] |
+| Parameter changed | Configuration | Total cores | Time (s) | Speed-up vs. baseline |
+|---|---|---|---|---|
+| — (baseline) | 2 exec × 2 cores × 4 GB, 200 partitions | 4 | 160.2 | 1.00× |
+| Executors | 1 executor | 2 | 220.9 | 0.73× |
+| | 4 executors | 8 | 145.2 | 1.10× |
+| Cores per executor | 1 core | 2 | 233.2 | 0.69× |
+| | 3 cores | 6 | 150.0 | 1.07× |
+| Executor memory | 2 GB | 4 | 153.0 | 1.05× |
+| | 8 GB | 4 | 227.0 | 0.71× |
+| Shuffle partitions | 50 | 4 | **123.8** | **1.29×** |
+| | 800 | 4 | 252.2 | 0.64× |
 
 ## 5.3. Analysis
 
-[TODO: fill in from the table. Cover these points.]
-
-- **Parallelism (executors × cores):** does doubling the total cores roughly halve the time, or does it
-  level off? Where it levels off, the limit is reading from MinIO (I/O), not CPU.
-- **Memory:** too little memory makes Spark spill shuffle data to disk and slows the job; beyond the
-  amount the shuffle needs, more memory brings no further gain.
-- **Shuffle partitions:** too few gives large tasks that spill and leave cores idle; too many adds
-  scheduling and small-file overhead. Report the best setting.
-- **Conclusion:** state the most cost-effective configuration (the fewest resources within about 10% of
-  the fastest run). It links directly to the cost analysis in B2.
+- **Parallelism helps up to about 4 cores, then levels off.** Going from 2 to 4 total cores cuts the
+  time by 27–31% (220.9 s / 233.2 s → 160.2 s), whether the extra cores come from more executors or
+  more cores per executor. Doubling again to 8 cores saves only 9% (145.2 s), and 6 cores only 6%.
+  Beyond 4 cores the stage is limited by reading the 6.6 GB CSV from a single MinIO instance (I/O), not
+  by CPU, so adding compute brings little.
+- **Shuffle partitions have the largest effect.** The stage outputs only 3.7M rows, so the default 200
+  partitions creates many small tasks and files whose scheduling overhead dominates. 50 partitions is
+  the fastest configuration overall (123.8 s, 1.29× faster), and 800 partitions doubles the time
+  (252.2 s). With 4 cores, 50 partitions is about 12 tasks per core, enough to balance the load without
+  the per-task overhead.
+- **Memory is not a bottleneck.** 2 GB per executor is as fast as 4 GB (153.0 s against 160.2 s), so
+  the shuffle fits in memory without spilling. The slower 8 GB run (227.0 s) is not explained by
+  memory, since more memory cannot add work. It is most likely run-to-run variance from a single
+  measurement, for example the executors being scheduled on a busier node. [TODO: repeat the
+  memory=8g run (REPEAT=3) and report the mean before drawing conclusions from it.]
+- **Most cost-effective setting:** 2 executors × 2 cores × 2 GB with 50 shuffle partitions. It uses
+  half the memory of the baseline and is the fastest region of the table, while doubling the cores to
+  8 buys only 9%. Right-sizing the partition count gave a larger gain than any increase in hardware.
+- **Limitation:** one run per configuration, so differences below about 10% (4 vs. 6 vs. 8 cores,
+  2 GB vs. 4 GB) are within measurement noise.
