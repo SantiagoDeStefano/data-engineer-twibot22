@@ -2,34 +2,46 @@
 
 ## 5.1. Setup
 
-BotRGCN (Section 4.2) is trained on the full TwiBot-22 graph (1,000,000 users, 3,743,634 follow edges)
-with the official split (700k train / 200k validation / 100k test). Hyperparameters: hidden size 64,
-dropout 0.3, AdamW (lr 1e-2, weight decay 5e-2), 800 epochs, full-batch, unweighted cross-entropy, on an
-NVIDIA [TODO: GPU model]. The checkpoint with the best validation accuracy is evaluated once on the test
-split. We repeat this with 5 seeds (42–46) and report the mean ± std. A user is classified as a bot
-if P(bot) ≥ 0.5.
+We measure how Spark resource settings affect the run time of one heavy pipeline stage: building the
+TwiBot-22 follow graph. The stage reads `edge.csv` (6.64 GB, 170,185,937 rows) and `user.jsonl`
+(1,000,000 users), keeps the `followers`/`following` edges whose two ends are known users (two shuffle
+joins), removes duplicates and writes the 3,743,634 resulting edges to Parquet
+(`scripts/bench/edge_stage.py`).
+
+- **Environment:** [TODO: GKE, 3 × e2-standard-4 (12 vCPU, 48 GB) / Kind], Spark 3.5.3 on Kubernetes,
+  data in MinIO.
+- **Baseline:** 2 executors × 2 cores × 4 GB, 200 shuffle partitions.
+- **Method:** one factor at a time. Each run changes a single parameter from the baseline
+  (`scripts/bench/resource_scaling.sh`). Adaptive query execution and broadcast joins are disabled, so
+  the shuffle-partition setting is applied as given and both joins always shuffle.
+- **Metric:** job time in seconds, measured after all executors have registered, so pod start-up is
+  excluded. [TODO: number of repetitions; report the mean.]
 
 ## 5.2. Results
 
-**Table 5.1: BotRGCN on the TwiBot-22 test split, mean ± std over 5 seeds**
+**Table 5.1: Run time of the follow-graph stage per configuration**
 
-| Accuracy | Macro F1 | Bot precision | Bot recall | Bot F1 | ROC-AUC | PR-AUC |
-|---|---|---|---|---|---|---|
-| 0.779 ± 0.003 | 0.714 ± 0.004 | 0.662 ± 0.015 | 0.512 ± 0.021 | 0.577 ± 0.009 | 0.796 ± 0.004 | 0.660 ± 0.006 |
-
-**Figure 5.1:** ROC curves, 5 seeds. **Figure 5.2:** Precision–recall curves, 5 seeds.
+| Parameter changed | Configuration | Time (s) | vs. baseline |
+|---|---|---|---|
+| — (baseline) | 2 exec × 2 cores × 4 GB, 200 partitions | [TODO] | 1.00× |
+| Executors | 1 executor | [TODO] | [TODO] |
+| | 4 executors | [TODO] | [TODO] |
+| Cores per executor | 1 core | [TODO] | [TODO] |
+| | 3 cores | [TODO] | [TODO] |
+| Executor memory | 2 GB | [TODO] | [TODO] |
+| | 8 GB | [TODO] | [TODO] |
+| Shuffle partitions | 50 | [TODO] | [TODO] |
+| | 800 | [TODO] | [TODO] |
 
 ## 5.3. Analysis
 
-- **Better than trivial baselines.** Predicting "human" for every user gives 0.706 accuracy but a bot
-  F1 of 0. A random ranking gives a PR-AUC of 0.294 (the test bot rate). BotRGCN reaches a PR-AUC of
-  0.660, more than twice that.
-- **Consistent with the benchmark.** The TwiBot-22 paper reports BotRGCN at [TODO: verify, about 79.7%
-  accuracy / 57.5% F1]. Our 77.9% accuracy and 57.7% F1 are in the same range, which suggests that the
-  Spark-based preprocessing reproduces the reference setting.
-- **Stable.** The standard deviation is ≤ 0.02 for every metric, so the result does not depend on the
-  seed.
-- **Precision is higher than recall.** At the 0.5 threshold the model misses about half of the bots. The
-  training split contains 7.8% bots against 29.4% in the test split, and the loss is unweighted, which
-  pushes predictions toward "human". Tuning the threshold on the validation split, or a class-weighted
-  loss, would raise recall (Section 6.3).
+[TODO: fill in from the table. Cover these points.]
+
+- **Parallelism (executors × cores):** does doubling the total cores roughly halve the time, or does it
+  level off? Where it levels off, the limit is reading from MinIO (I/O), not CPU.
+- **Memory:** too little memory makes Spark spill shuffle data to disk and slows the job; beyond the
+  amount the shuffle needs, more memory brings no further gain.
+- **Shuffle partitions:** too few gives large tasks that spill and leave cores idle; too many adds
+  scheduling and small-file overhead. Report the best setting.
+- **Conclusion:** state the most cost-effective configuration (the fewest resources within about 10% of
+  the fastest run). It links directly to the cost analysis in B2.
