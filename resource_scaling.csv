@@ -1,0 +1,10 @@
+config,executors,cores,memory,partitions,run,seconds
+baseline,2,2,4g,200,1,160.2
+executors=1,1,2,4g,200,1,220.9
+executors=4,4,2,4g,200,1,145.2
+cores=1,2,1,4g,200,1,233.2
+cores=3,2,3,4g,200,1,150.0
+memory=2g,2,2,2g,200,1,153.0
+memory=8g,2,2,8g,200,1,227.0
+partitions=50,2,2,4g,50,1,123.8
+partitions=800,2,2,4g,800,1,252.2
